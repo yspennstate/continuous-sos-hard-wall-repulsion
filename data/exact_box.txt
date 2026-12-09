@@ -1,0 +1,4 @@
+(1, 1): P(wall)=1/2, face_sum=4, mgf=1.01587302, flow_bound=1.33333333
+(1, 2): P(wall)=2/7, face_sum=6, mgf=1.01841016, flow_bound=1.33333333
+(2, 2): P(wall)=33/280, face_sum=8, mgf=1.02226292, flow_bound=1.77777778
+(2, 3): P(wall)=3032/57769, face_sum=10, mgf=1.02297050, flow_bound=1.77777778

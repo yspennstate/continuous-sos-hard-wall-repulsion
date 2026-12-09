@@ -1,0 +1,7 @@
+dimensions=(1, 1, 1) x=(0, 0, 0) gamma=3
+dimensions=(1, 1, 2) x=(0, 0, 0) gamma=75/22
+dimensions=(1, 1, 2) x=(0, 0, 1) gamma=75/22
+dimensions=(1, 2, 2) x=(0, 0, 0) gamma=16440/4163
+dimensions=(1, 2, 2) x=(0, 1, 0) gamma=16440/4163
+dimensions=(1, 2, 3) x=(0, 0, 0) gamma=590912800665/147679203328
+dimensions=(1, 2, 3) x=(0, 1, 0) gamma=590912800665/147679203328

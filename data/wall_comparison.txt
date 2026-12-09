@@ -1,0 +1,3 @@
+Nested-volume Laplace/moment comparisons: 81648, all passed.
+Smallest strictly positive signed difference: 1.75452369e-06.
+Folded-density lattice inequalities: 3456, all passed.

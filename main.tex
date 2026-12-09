@@ -1,0 +1,804 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Pp}{\mathbf{P}^+}
+\newcommand{\Ep}{\mathbf{E}^+}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\title[Entropic repulsion of the continuous SOS model]{Entropic repulsion of the continuous solid-on-solid model: the hard-wall height at every wall site in dimension three and higher}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+
+\begin{document}
+
+\begin{abstract}
+We study the continuous solid-on-solid (SOS) model on $\Z^d$: real heights $\varphi$, bond energy $\beta|\varphi_i-\varphi_j|$, zero boundary values outside a finite box $D$, conditioned to be nonnegative on the wall $B_N=[-N,N]^d\cap\Z^d$. For $d\ge3$ we prove that $\beta\varphi_x/\log N\to1/d$ in $L^1$ uniformly over all sites $x$ of the wall, including its faces, edges and vertices, and uniformly over outer boxes containing a collar of width proportional to $N$. The same holds when the infinite-volume limit is taken first. In the normalization of Velenik's survey, with inverse temperature $\beta'$ and a nearest-neighbour kernel with holding probability $p(0)$, the height is $2\log N/[\beta'(1-p(0))]$; this answers the $d\ge3$ part of his Open Problem~5 for the interaction $V(x)=|x|$, with the sharp constant. At every wall site the height exceeds $(\log N)/(d\beta)$ by more than $t/\beta$ with probability at most $Ce^{-2dt/3}$, without any assumption on the outer box. For $d\ge2$ the probability of positivity on $B_N$ is $\exp(-\Theta(N^{d-2}\log^2N))$, and in $d=2$ the height at every wall site is of order $\log N$ with lower coefficient $1/2$. The proofs use the representation of the Laplace interaction as a Gaussian variance mixture, the convexity of the pressure in the height of the floor, a sharp exponential tail for the height at a single site, the absolute-value FKG property of Lammers and Ott, and De Giorgi's method.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The model and the question}
+Fix $d\ge2$. For $R\ge0$ let $B_R=[-R,R]^d\cap\Z^d$. For a finite set $D\subset\Z^d$ let $E(D)$ be the set of nearest-neighbour edges $\{i,j\}$ of $\Z^d$ with $\{i,j\}\cap D\neq\emptyset$. Heights are real numbers $\varphi_i$, $i\in D$, and $\varphi_i=0$ for $i\notin D$. The continuous SOS (absolute-gradient) model in $D$ with zero boundary condition at inverse temperature $\beta>0$ is
+\[
+\mu_D^\beta(\dd\varphi)=\frac1{Z_D^\beta}\exp\Big(-\beta\sum_{\{i,j\}\in E(D)}|\varphi_i-\varphi_j|\Big)\prod_{i\in D}\dd\varphi_i .
+\]
+For $W\subset D$ let $A_W=\{\varphi_i\ge0\text{ for all }i\in W\}$ and $\Pp_{D,W}=\mu^\beta_D(\,\cdot\mid A_W)$, with expectation $\Ep_{D,W}$. We write $X=\beta\varphi$. Under $\mu^\beta_D$ the field $X$ has law $\mu^1_D$, and $A_W$ is invariant under scaling, so $\mu^\beta_D(A_W)$ and the law of $X$ under $\Pp_{D,W}$ do not depend on $\beta$. In the proofs we set $\beta=1$, so that $X=\varphi$.
+
+This is the model of Velenik's survey~\cite[(1) and (4)]{Vel06} with $V(x)=|x|$ and the nearest-neighbour kernel. In~\cite[(1)]{Vel06} each unordered pair $\{i,j\}$ carries the weight $\beta_{\rm src}\,p(j-i)$; for the nearest-neighbour kernel with holding probability $p(0)$, $p(\pm e_k)=(1-p(0))/(2d)$, so $\beta=\beta_{\rm src}(1-p(0))/(2d)$, and a holding step carries no energy. In~\cite[\S3.2]{Vel06} Velenik reviews entropic repulsion by a hard wall for continuous interfaces. For the Gaussian interaction in $d\ge3$, with the infinite-volume limit taken first, the conditioned mean height at every site of the wall $\Lambda_M$ is $(2\sqrt{g_d}+o(1))\sqrt{\log M}$, uniformly over the wall~\cite[(19)]{Vel06}, a result of Bolthausen, Deuschel and Zeitouni~\cite{BDZ95}. Deuschel treated the zero-boundary box of the same size as the wall~\cite{Deu96}, Deuschel and Giacomin characterized the repelled field locally~\cite{DG99}, and in $d=2$ Bolthausen, Deuschel and Giacomin proved that the height is $(\sqrt{4g_2}+o(1))\log N$ in probability on a wall $\epsilon\Lambda_N$~\cite[(20)]{Vel06},~\cite{BDG01}. For uniformly strictly convex interactions the same orders hold without matching constants~\cite{DG00}. Velenik then asks~\cite[Open Problem~5]{Vel06}:
+\begin{quote}
+Prove similar results (even without the proper constants) when $V(x)$ is not uniformly strictly convex. In particular prove it for the continuous SOS model, that is, the continuous effective interface model with interaction $V(x)=|x|$. Note that the behavior should be different as soon as the tail of $V$ changes.
+\end{quote}
+
+\subsection{Results}
+Put $H_N=(\log N)/d$. For a probability measure $\mathbf P$ on $\R^{\Z^d}$ we write $\mathbf E$ for its expectation.
+
+\begin{theorem}\label{thm:main}
+Let $d\ge3$. There are constants $C_d$ and, for $\delta\in(0,1)$, $C_{d,\delta}$, such that the following hold.
+\begin{enumerate}
+\item[(a)] For all $N\ge2$, all finite $D\supseteq B_N$, all $x\in B_N$ and all $t\ge0$,
+\[
+\Pp_{D,B_N}\big(X_x>H_N+t\big)\le C_de^{-2dt/3},\qquad \Ep_{D,B_N}\big[(X_x-H_N)_+\big]\le C_d .
+\]
+\item[(b)] For all $\delta\in(0,1)$, $N\ge3$, finite $D\supseteq B_N$ and $x\in B_{\lfloor(1-\delta)N\rfloor}$,
+\[
+\Ep_{D,B_N}|X_x-H_N|\le\frac{\log\log N}{2d}+C_{d,\delta}.
+\]
+\item[(c)] For every $\eta>0$,
+\[
+\lim_{N\to\infty}\ \sup_{D\supseteq B_{N+\lceil\eta N\rceil}}\ \max_{x\in B_N}\ \Ep_{D,B_N}\Big|\frac{X_x}{\log N}-\frac1d\Big|=0,
+\]
+the supremum being over finite sets $D$.
+\item[(d)] Fix $N$ and finite sets $D_k\uparrow\Z^d$. The laws $\Pp_{D_k,B_N}$ are tight, and every subsequential weak limit $\mathbf P^+_\infty$ satisfies the bounds of (a) and (b), and the bound of (c) in the form $\max_{x\in B_N}\mathbf E^+_\infty|X_x/\log N-1/d|\le\epsilon_N$, where $\epsilon_N\to0$ depends only on $d$. Every subsequential weak limit $\mu_\infty$ of $\mu^\beta_{D_k}$ satisfies $\mu_\infty(A_{B_N})>0$, and $\mu_\infty(\,\cdot\mid A_{B_N})$ is such a limit $\mathbf P^+_\infty$.
+\end{enumerate}
+\end{theorem}
+
+In the units of~\cite{Vel06} this reads as follows.
+
+\begin{corollary}\label{cor:velenik}
+Let $d\ge3$, $V(x)=|x|$, $p$ the nearest-neighbour kernel with holding probability $p(0)\in[0,1)$, and $\beta_{\rm src}>0$. With the infinite-volume limit taken first as in Theorem~\ref{thm:main}(d), or in finite boxes $D\supseteq B_{N+\lceil\eta N\rceil}$,
+\[
+\max_{x\in B_N}\ \mathbf E^+\Big|\frac{\varphi_x}{\log N}-\frac{2}{\beta_{\rm src}(1-p(0))}\Big|\longrightarrow0\qquad(N\to\infty).
+\]
+\end{corollary}
+
+\begin{theorem}\label{thm:cost}
+Let $d\ge2$, $\eta>0$ and, if $d=2$, $K\ge1+\eta$. There are $c,C>0$ depending on $d,\eta$ (and $K$ if $d=2$) such that for all $\beta>0$, $N\ge2$ and finite $D\supseteq B_{N+\lceil\eta N\rceil}$, with $D\subseteq B_{KN}$ if $d=2$,
+\[
+cN^{d-2}\log^2N\le-\log\mu^\beta_D(A_{B_N})\le CN^{d-2}\log^2N .
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:planar}
+Let $d=2$ and $\eta>0$. For every $\epsilon>0$,
+\[
+\lim_{N\to\infty}\ \sup_{D\supseteq B_{N+\lceil\eta N\rceil}}\ \max_{x\in B_N}\ \Pp_{D,B_N}\Big(X_x<\big(\tfrac12-\epsilon\big)\log N\Big)=0 .
+\]
+If moreover $K\ge1+\eta$, there is $C_K$ such that $\Ep_{D,B_N}X_x\le C_K\log N$ for all $N\ge2$, all $x\in B_N$ and all finite $D$ with $B_{N+\lceil\eta N\rceil}\subseteq D\subseteq B_{KN}$.
+\end{theorem}
+
+The constant $1/d$ in Theorem~\ref{thm:main} comes from the following one-site estimate for the free field, which we prove with the Gaussian-mixture flow bound of Section~\ref{sec:tools}.
+
+\begin{proposition}\label{prop:spike}
+Let $d\ge3$ and let $f_{D,x}$ be the density of $\varphi_x$ under $\mu^1_D$. There are $c,C,\delta>0$ depending only on $d$ such that for every finite $D$ and $x\in D$ the limit $\Gamma_{D,x}=\lim_{t\to\infty}e^{2dt}f_{D,x}(t)$ exists, $c\le\Gamma_{D,x}\le C$, and for all $t\ge0$
+\[
+0\le\Gamma_{D,x}-e^{2dt}f_{D,x}(t)\le Ce^{-\delta t},\qquad \tfrac12e^{-2dt}\le\mu^1_D(\varphi_x\ge t)\le\frac{\Gamma_{D,x}}{2d}e^{-2dt}.
+\]
+\end{proposition}
+
+The heuristic behind $H_N$ is a balance between two costs. Lifting the whole wall to height $h$ costs of order $N^{d-2}h^2$ (a capacity), whereas by Proposition~\ref{prop:spike} each of the $|B_N|$ sites of the free field falls below $-h$ with probability of order $e^{-2dh}$. The two costs are comparable when $N^de^{-2dh}\approx N^{d-2}$, that is, at $h=H_N$. For the Gaussian interaction the one-site tail is $e^{-h^2/(2g_d)}$ and the same balance gives the height $\sqrt{4g_d\log N}$ of~\cite[(19)]{Vel06}; the change from $\sqrt{\log N}$ to $\log N$ is the change of behaviour with the tail of $V$ anticipated in Open Problem~5.
+
+\begin{remark}\label{rem:velenik}
+Theorem~\ref{thm:main}(c),(d) and Corollary~\ref{cor:velenik} are the analogue of~\cite[(19)]{Vel06} for $V(x)=|x|$: the infinite-volume limit is taken first, the statement holds at every site of the wall, and the constant is sharp. This answers the $d\ge3$ part of the special case singled out in~\cite[Open Problem~5]{Vel06}. Theorem~\ref{thm:planar} gives the analogue of~\cite[(20)]{Vel06} without the constant, which is what Open Problem~5 asks for, at every site of a macroscopically buffered square; the conjectured planar constant is discussed in the Open problems. We do not address the general clause of Open Problem~5 (other interactions that are not uniformly strictly convex) or the analogue of the local limit of the centered repelled field~\cite{DG99}.
+\end{remark}
+
+\subsection{Contribution}
+For continuous interfaces, entropic repulsion by a hard wall had been analysed for Gaussian interactions~\cite{BDZ95,Deu96,DG99,BDG01}, for uniformly strictly convex interactions without matching constants~\cite{DG00}, and recently for Gaussian fields in bounded, uniformly elliptic random environments~\cite[Theorem~1.1]{CP25}. For the integer-valued SOS model in $d=2$ at low temperature, Bricmont, El~Mellouki and Fröhlich showed that a hard wall lifts the surface to a height of order $\beta^{-1}\log L$~\cite{BEF86}, and the surface is rigid at height $\lfloor(4\beta)^{-1}\log L\rfloor$ up to additive constants~\cite[Theorem~3.1]{CLMST14}; this is a different model, with discrete heights and a rigid phase. For the continuous SOS model without a wall, Armstrong and Wu proved that the scaling limit is a multiple of the Gaussian free field~\cite[Theorem~1.1]{AW23}, using a representation of the field as a Gaussian field in random conductances. For the continuous SOS model with a hard wall and a pinning reward at the wall, Caputo and Velenik proved that a wetting transition occurs in every dimension~\cite{CV00}; the height of the field repelled by the wall alone had not been determined. Theorems~\ref{thm:main},~\ref{thm:cost} and~\ref{thm:planar} and Proposition~\ref{prop:spike} are new: the sharp height $(\log N)/(d\beta)$ at every wall site in $d\ge3$ with the infinite-volume limit first, the exponential upper tail at every wall site, the order of the positivity cost, and the planar order with lower coefficient $1/2$. The methods we borrow are the Gaussian variance-mixture representation of the Laplace density~\cite{AM74,BS12,AW23}, the sign decomposition and absolute-value FKG argument of Lammers and Ott~\cite[Theorem~2.8 and \S6]{LO23}, which we adapt to real heights and partially positive walls, the Griffiths--Kelly--Sherman inequalities~\cite{Gri67,KS68}, Prékopa's theorem~\cite{Pre73}, and the De Giorgi method~\cite{DeG57}; each is credited where it is used.
+
+\subsection{Organisation}
+Section~\ref{sec:tools} collects monotonicity tools, the Gaussian-mixture flow inequality and the Pólya currents. Section~\ref{sec:cost} proves Theorem~\ref{thm:cost} and a bulk lower tail. Section~\ref{sec:spike} proves Proposition~\ref{prop:spike}. Section~\ref{sec:upper} proves Theorem~\ref{thm:main}(a),(b). Section~\ref{sec:lower} proves the lower bound at every wall site, and Section~\ref{sec:end} completes the proofs.
+
+Throughout, $\beta=1$, constants $c,C$ depend only on $d$ unless indicated, and they may change from line to line. We write $\mu_D=\mu^1_D$ and $\Pp=\Pp_{D,W}$ when $D,W$ are clear.
+
+\section{Tools}\label{sec:tools}
+
+\subsection{Monotonicity}
+On $\R^V$, $V$ finite, use the coordinatewise order, $\varphi\vee\varphi'$ and $\varphi\wedge\varphi'$. A density $\rho$ satisfies the lattice condition if $\rho(\varphi\vee\varphi')\rho(\varphi\wedge\varphi')\ge\rho(\varphi)\rho(\varphi')$ for all $\varphi,\varphi'$.
+
+\begin{lemma}\label{lem:fkg}
+\begin{enumerate}
+\item[(i)] If $\rho$ is a probability density satisfying the lattice condition, then $\int FG\rho\ge\int F\rho\int G\rho$ for bounded increasing $F,G$ (FKG). If $\rho_1,\rho_2$ are probability densities with $\rho_2(\varphi\vee\varphi')\rho_1(\varphi\wedge\varphi')\ge\rho_2(\varphi)\rho_1(\varphi')$ for all $\varphi,\varphi'$, then $\rho_2\,\dd\varphi$ stochastically dominates $\rho_1\,\dd\varphi$ (Holley).
+\item[(ii)] For finite $D$, $W\subset D$ and boundary values $\psi\in\R^{\Z^d\setminus D}$, the density of $\mu_D^\psi(\,\cdot\mid A_W)$, the SOS measure with boundary values $\psi$ conditioned on $A_W$, satisfies the lattice condition.
+\item[(iii)] If $\psi\ge0$, then $\mu^\psi_D(\,\cdot\mid A_W)$ dominates $\mu_D(\,\cdot\mid A_W)$. If $W\subset W'\subset D$, then $\mu_D(\,\cdot\mid A_{W'})$ dominates $\mu_D(\,\cdot\mid A_W)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) is the FKG inequality~\cite{FKG71} and Holley's inequality~\cite{Hol74} on products of totally ordered spaces; for densities on $\R^V$ see~\cite{Pre74,Kem77}. (ii) For convex $V$ and $a\le a'$, $b\le b'$ one has $a-b'\le\min(a-b,a'-b')$, $\max(a-b,a'-b')\le a'-b$ and $(a-b')+(a'-b)=(a-b)+(a'-b')$, so convexity gives $V(a-b')+V(a'-b)\ge V(a-b)+V(a'-b')$; thus $-V(\varphi_i-\varphi_j)$ is supermodular. Terms depending on one coordinate, such as $|\varphi_i-\psi_j|$ for boundary edges, and the indicator of the product set $A_W$ do not affect the lattice condition. (iii) The ratio of the two densities in the first claim is a constant times $\exp\sum(|\varphi_i|-|\varphi_i-\psi_j|)$ over boundary edges $\{i,j\}$, $i\in D$, which is increasing in $\varphi$ because $\psi_j\ge0$; together with (ii) this gives the Holley condition. The second claim is FKG applied to the increasing event $A_{W'}$.
+\end{proof}
+
+\begin{lemma}\label{lem:density}
+Let $D$ be finite and $W\subset D$.
+\begin{enumerate}
+\item[(i)] Under $\mu_D$, each $\varphi_x$, $x\in D$, has a density bounded by $d$, each pair $(\varphi_x,\varphi_y)$ has a density bounded by $d^2$, and for each $\{i,j\}\in E(D)$ the gradient $\varphi_i-\varphi_j$ has a symmetric density bounded by $d$.
+\item[(ii)] Under $\Pp_{D,W}$, each $\varphi_y$, $y\in W$, has a continuous density $f_y$ on $[0,\infty)$ with $f_y(s)\le e^{2ds}f_y(0)$ for $s\ge0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Given all other heights, $\varphi_x$ has density proportional to $\exp(-\sum_{j\sim x}|s-\varphi_j|)$, which is $2d$-log-Lipschitz. A probability density $f$ on $\R$ with $f(s)\ge f(s_0)e^{-2d|s-s_0|}$ satisfies $1\ge f(s_0)/d$. Averaging over the other heights gives the first claim, and the same argument in two variables gives the second. For an edge with $i\in D$, the gradient given all heights but $\varphi_i$ is a translate of $\varphi_i$; symmetry follows from $\varphi\mapsto-\varphi$. For (ii), given the other heights the density of $\varphi_y$ on $[0,\infty)$ is proportional to $\exp(-\sum_{j\sim y}|s-\varphi_j|)$, and $|s-a|\ge|a|-s$ for each of the $2d$ terms. Continuity follows by dominated convergence.
+\end{proof}
+
+\subsection{The Gaussian variance mixture and a flow inequality}
+Let $G=(V\cup\{\partial\},E)$ be a finite connected multigraph with a distinguished ground vertex $\partial$. Each edge carries a fixed orientation $e=(e^-,e^+)$, and $\nabla_e\varphi=\varphi_{e^+}-\varphi_{e^-}$. Let
+\[
+\nu_G(\dd\varphi)\propto\exp\Big(-\sum_{e\in E}|\nabla_e\varphi|\Big)\prod_{v\in V}\dd\varphi_v,\qquad\varphi_\partial=0 .
+\] For finite $D\subset\Z^d$, $\mu_D=\nu_{G_D}$, where $G_D$ has vertex set $D\cup\{\partial\}$, all sites outside $D$ being identified with $\partial$, and edge set $E(D)$ with parallel edges kept. A current is a function $j$ on $E$; its divergence at $v\in V$ is $(\operatorname{div}j)(v)=\sum_{e^-=v}j_e-\sum_{e^+=v}j_e$.
+
+Following Armstrong and Wu~\cite[(2.2)--(2.7)]{AW23}, who attribute the identity they use to Brydges and Spencer~\cite{BS12}, we use that the Laplace density is a Gaussian scale mixture~\cite{AM74}:
+\begin{equation}\label{eq:mixture}
+\tfrac12e^{-|s|}=\int_0^\infty\frac{e^{-s^2/(2r)}}{\sqrt{2\pi r}}\,\tfrac12e^{-r/2}\,\dd r\qquad(s\in\R),
+\end{equation}
+which follows from $\int_0^\infty r^{-1/2}e^{-a/r-br}\dd r=\sqrt{\pi/b}\,e^{-2\sqrt{ab}}$. Let $\pi$ be the law of i.i.d.\ exponential variables $(r_e)_{e\in E}$ of rate $1/2$.
+
+\begin{lemma}\label{lem:mixture}
+Let $W\subset V$ and let $\mathbf Q$ be the probability measure on $\R^V\times(0,\infty)^E$ with density proportional to
+\[
+\prod_{e\in E}\frac{e^{-(\nabla_e\varphi)^2/(2r_e)}}{\sqrt{2\pi r_e}}\,\tfrac12e^{-r_e/2}\ \mathbf 1_{A_W}(\varphi).
+\]
+\begin{enumerate}
+\item[(i)] The $\varphi$-marginal of $\mathbf Q$ is $\nu_G(\,\cdot\mid A_W)$.
+\item[(ii)] Given $r$, $\varphi$ is the centered Gaussian vector with precision matrix $L_r$, the Dirichlet Laplacian with conductances $a_e=1/r_e$ (that is, $\langle\varphi,L_r\varphi\rangle=\sum_ea_e(\nabla_e\varphi)^2$), conditioned on $A_W$.
+\item[(iii)] Given $\varphi$, the $r_e$ are independent, and $r_e$ has density proportional to $r^{-1/2}e^{-g^2/(2r)-r/2}$ with $g=\nabla_e\varphi$. This law is stochastically increasing in $|g|$ and is the $\chi^2_1$ law when $g=0$.
+\item[(iv)] If $W=\emptyset$, the $r$-marginal of $\mathbf Q$ has density proportional to $w(r)=[\sum_T\prod_{e\notin T}r_e]^{-1/2}$ with respect to $\pi$, the sum being over spanning trees $T$ of $G$. The function $w$ is decreasing in each $r_e$, and $\mathbf E_{\mathbf Q}F(r)\le\mathbf E_\pi F(r)$ for every increasing $F\ge0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i)--(iii) follow from~\eqref{eq:mixture} and Fubini. The likelihood ratio of the law in (iii) at $g'$ and $g$ is proportional to $e^{-(g'^2-g^2)/(2r)}$, increasing in $r$ when $|g'|>|g|$. For (iv), integrating $\varphi$ gives $(2\pi)^{|V|/2}\det(L_r)^{-1/2}\prod_e(2\pi r_e)^{-1/2}$, and by the matrix-tree theorem~\cite[\S4.4]{LP16} $\det L_r=\sum_T\prod_{e\in T}r_e^{-1}$, so the $r$-marginal is proportional to $w\,\dd\pi$. For bounded increasing $F$ and the bounded decreasing $w\wedge M$, Harris's inequality~\cite{Har60} for the product measure $\pi$ gives $\mathbf E_\pi[(w\wedge M)F]\le\mathbf E_\pi[w\wedge M]\,\mathbf E_\pi F$; let $M\to\infty$ and then remove the bound on $F$ by monotone convergence.
+\end{proof}
+
+\begin{lemma}\label{lem:flow}
+Let $a\in\R^V$ and let $j$ be a current with $\operatorname{div}j=a$ on $V$. If $|\lambda|\max_e|j_e|<1$ then
+\[
+\mathbf E_{\nu_G}\exp\Big(\lambda\sum_{v\in V}a_v\varphi_v\Big)\le\prod_{e\in E}\big(1-\lambda^2j_e^2\big)^{-1},
+\]
+and the right side is at most $\exp(2\lambda^2\sum_ej_e^2)$ if $|\lambda|\max_e|j_e|\le1/\sqrt2$.
+\end{lemma}
+
+\begin{proof}
+Given $r$, $\langle a,\varphi\rangle$ is centered Gaussian with variance $\langle a,L_r^{-1}a\rangle=\sup_v(2\langle a,v\rangle-\langle v,L_rv\rangle)$. Summation by parts with $v_\partial=0$ gives $\langle a,v\rangle=-\sum_ej_e\nabla_ev$, so $\langle a,v\rangle\le(\sum_er_ej_e^2)^{1/2}\langle v,L_rv\rangle^{1/2}$ by Cauchy--Schwarz, and therefore the variance is at most $\sum_er_ej_e^2$. This is Thomson's principle~\cite[\S2.4]{LP16}. Hence $\mathbf E[e^{\lambda\langle a,\varphi\rangle}\mid r]\le\exp(\frac{\lambda^2}2\sum_er_ej_e^2)$, an increasing function of $r$. By Lemma~\ref{lem:mixture}(iv) its expectation is at most $\prod_e\mathbf E_\pi e^{\lambda^2j_e^2r_e/2}=\prod_e(1-\lambda^2j_e^2)^{-1}$. Finally $-\log(1-x)\le2x$ for $0\le x\le\frac12$.
+\end{proof}
+
+\subsection{Pólya currents}
+We use the random-path method for constructing flows~\cite[\S2.5]{LP16} with paths generated by Pólya's urn. For $x\in\Z^d$ let $(P_n)_{n\ge0}$ be the path with $P_0=x$ and $P_{n+1}=P_n+e_I$, where, given $z=P_n-x\in\N^d$, the coordinate $I=i$ is chosen with probability $(z_i+1)/(|z|_1+d)$. For a finite $D\ni x$ stop the path at its first step leaving $D$; the last edge goes to $\partial$ in $G_D$. The expected number of signed traversals of each edge defines a current $j^x$ on $G_D$ with $\operatorname{div}j^x=\mathbf 1_x$. For a sign vector $\sigma\in\{\pm1\}^d$ the reflected path $x+\sigma\odot(P_n-x)$ gives a current $j^{x,\sigma}$ supported in $x+\sigma\odot\N^d$. The signed current $j^{x,\pm}$ is the average of $j^{x,\sigma}$ over the $2^d$ choices of $\sigma$. An edge has level $n$ (relative to $x$) if its endpoints have $\ell^1$ distances $n$ and $n+1$ from $x$.
+
+\begin{lemma}\label{lem:polya}
+Let $D\subset B_L$ be finite and $x\in D$, and put $b_n=\binom{n+d-1}{d-1}$.
+\begin{enumerate}
+\item[(i)] $P_n-x$ is uniform on $\{z\in\N^d:|z|_1=n\}$. Each edge of level $n$ carries $|j^{x,\sigma}_e|\le b_n^{-1}$, and $\sum_e(j^{x,\sigma}_e)^2\le S_d(L)$, where $S_d(L)=\sum_{n\ge0}b_n^{-1}\le C_d$ for $d\ge3$ and $S_2(L)=\sum_{n\le4L+2}(n+1)^{-1}\le3+\log(1+L)$.
+\item[(ii)] $\max_e|j^{x,\pm}_e|\le1/(2d)$. Every edge incident to $x$ carries exactly $1/(2d)$, and every other edge carries at most $1/(d(d+1))$. For $d\ge3$, $\sum_e(j^{x,\pm}_e)^2\le C_d$.
+\item[(iii)] Let $1\le N\le L$, $B_N\subset D$, and $j^{(N)}=|B_N|^{-1}\sum_{x\in B_N}j^{x}$, so that $\operatorname{div}j^{(N)}=|B_N|^{-1}\mathbf 1_{B_N}$. Then $\max_e|j^{(N)}_e|\le C_dN^{1-d}$, and $\sum_e(j^{(N)}_e)^2\le C_dN^{2-d}$ if $d\ge3$ and $\le C(1+\log(L/N))$ if $d=2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) If $P_n-x$ is uniform on the $b_n$ compositions of $n$, then for $|z'|_1=n+1$
+\[
+\Pb(P_{n+1}-x=z')=\sum_{i:z'_i\ge1}\frac1{b_n}\cdot\frac{z'_i}{n+d}=\frac{n+1}{(n+d)b_n}=\frac1{b_{n+1}} .
+\]
+Each path is monotone, so it crosses each level once and traverses each edge in one direction only; an edge of level $n$ starting at $v$ carries at most $\Pb(P_n=v)\le b_n^{-1}$, stopping only decreases currents, and the total current through level $n$ is at most $1$. Hence the squared currents on level $n$ sum to at most $b_n^{-1}$. A monotone path started in $B_L$ leaves $B_L$ after at most $2dL+d$ steps, which bounds the number of levels.
+(ii) The first step is $\pm e_i$ with probability $1/(2d)$ each. At level $1$, given $P_1=x+se_i$, the next step is $se_i$ with probability $2/(d+1)$ and $\pm e_k$, $k\ne i$, with probability $1/(2(d+1))$ each, so level-$1$ edges carry at most $\frac1{2d}\cdot\frac2{d+1}$. At level $n\ge2$ a vertex $v$ has at least one nonzero coordinate relative to $x$, whose sign is uniform, so $\Pb(P_n=v)\le\frac12b_n^{-1}\le\frac12b_2^{-1}=1/(d(d+1))$. The squared sum is bounded as in (i).
+(iii) An edge starting at $v$ receives current from $j^x$ only if $v-x\in\N^d$, and at most $b_k^{-1}$ when $|v-x|_1=k$; at most $b_k$ sites $x$ have $|v-x|_1=k$. If $|v|_\infty\le2N$ only $k\le3dN$ occur, so $|j^{(N)}_e|\le(3dN+1)/|B_N|\le CN^{1-d}$. If $|v|_\infty=r>2N$ then $|v-x|_1\ge r/2$ and $|j^{(N)}_e|\le Cr^{1-d}$. Summing $d|B_{2N}|(CN^{1-d})^2$ and $\sum_{2N<r\le L+1}Cr^{d-1}r^{2-2d}$ gives the claim.
+\end{proof}
+
+\begin{remark}\label{rem:polya}
+The values in Lemma~\ref{lem:polya}(i),(ii) are attained on the infinite lattice: the program \texttt{code/polya\_currents.py} computes the currents exactly in rational arithmetic up to level $13$ for $d=2,3,4,5$, checks the uniform law of $P_n-x$ and Kirchhoff's law at every vertex, and finds the maximal signed current $1/(2d)$ and, after multiplying by $2d$ and removing the edges incident to $x$, the maximum $2/(d+1)$ (output in \texttt{data/polya\_currents.txt}).
+\end{remark}
+
+\begin{corollary}\label{cor:crude}
+For finite $D\subset B_L$, $z\in D$ and $s\ge0$, $\mu_D(\pm\varphi_z>s)\le\exp(S_d(L)/2-s/2)$.
+\end{corollary}
+
+\begin{proof}
+Lemma~\ref{lem:flow} with $a=\pm\mathbf 1_z$, $j=\pm j^z$, $\lambda=\frac12$ and Lemma~\ref{lem:polya}(i), then Markov's inequality.
+\end{proof}
+
+\subsection{Monotonicity in the outer domain}
+The following comparison adapts the absolute-value FKG argument of Lammers and Ott for the integer SOS model~\cite[Theorem~2.8, \S6]{LO23} to real heights and to walls with prescribed positive sites.
+
+\begin{lemma}\label{lem:folded}
+Let $W_0\subset D_0\subset D_1$ be finite. The law of $(|\varphi_i|)_{i\in D_0}$ under $\Pp_{D_0,W_0}$ is stochastically dominated by its law under $\Pp_{D_1,W_0}$. In particular, for $x\in W_0$ and increasing $g$, $\Ep_{D_0,W_0}g(\varphi_x)\le\Ep_{D_1,W_0}g(\varphi_x)$.
+\end{lemma}
+
+\begin{proof}
+Write $\varphi_i=\sigma_ir_i$ with $r_i=|\varphi_i|$, and set $r_j=0$ off $D_1$. Since $|\sigma_ir_i-\sigma_jr_j|=\max(r_i,r_j)-\sigma_i\sigma_j\min(r_i,r_j)$, the density of $r\in(0,\infty)^{D_1}$ under $\Pp_{D_1,W_0}$ is proportional to
+\[
+\rho_1(r)=\exp\Big(-\sum_{\{i,j\}\in E(D_1)}\max(r_i,r_j)\Big)Z(r),\qquad Z(r)=\sum_{\sigma:\,\sigma_{W_0}=+}\exp\Big(\sum_{\{i,j\}\in E(D_1)}\sigma_i\sigma_j\min(r_i,r_j)\Big),
+\]
+where edges leaving $D_1$ contribute $\max=r_i$ and $\min=0$. $Z(r)$ is the partition function of a ferromagnetic Ising model on $D_1\setminus W_0$ with couplings $J_{ij}=\min(r_i,r_j)$ and plus boundary spins on $W_0$. The function $\log\rho_1$ is continuous and piecewise smooth, and off the ties $r_i=r_j$
+\[
+\partial_{r_i}\log\rho_1(r)=\sum_{j\sim i}\Big(-\mathbf 1_{\{r_i>r_j\}}+\mathbf 1_{\{r_i<r_j\}}\langle\sigma_i\sigma_j\rangle_r\Big),
+\]
+where $\langle\cdot\rangle_r$ is the Ising expectation (with $\sigma\equiv+$ on $W_0$ and $\sigma_j$ irrelevant if $r_j=0$). By the first Griffiths inequality $\langle\sigma_i\sigma_j\rangle_r\ge0$, and by the second it is nondecreasing in every coupling and in the plus boundary couplings~\cite{Gri67,KS68}; Lammers and Ott use the same consequences in~\cite[\S6.2]{LO23}. When $r_k$ increases ($k\ne i$), every coupling $\min(r_a,r_b)$ is nondecreasing, and if $k\sim i$ the term of the edge $\{i,k\}$ jumps from $-1$ to $\langle\sigma_i\sigma_k\rangle_r\ge0$ when $r_k$ crosses $r_i$. Thus $\partial_{r_i}\log\rho_1$ is nondecreasing in each $r_k$, $k\ne i$; integrating along coordinate segments shows that $\log\rho_1$ has increasing differences in each pair of coordinates, hence by telescoping it is supermodular, and by continuity this holds on the closed orthant $[0,\infty)^{D_1}$.
+
+Write $r=(r',s)$ with $r'\in[0,\infty)^{D_0}$, $s\in[0,\infty)^{D_1\setminus D_0}$. At $s=0$, edges inside $D_1\setminus D_0$ contribute nothing, edges between $i\in D_0$ and $D_1\setminus D_0$ contribute $r_i$ as boundary edges of $D_0$ do, and the free signs on $D_1\setminus D_0$ give a constant factor; hence $\rho_1(r',0)$ is a constant multiple of the magnitude density $\rho_0(r')$ under $\Pp_{D_0,W_0}$. For fixed $s$, the conditional density of $r'$ is proportional to $\rho_1(r',s)$, and supermodularity gives $\rho_1(r'\vee r'',s)\rho_1(r'\wedge r'',0)\ge\rho_1(r',s)\rho_1(r'',0)$, which is Holley's condition (Lemma~\ref{lem:fkg}(i)). So the conditional law dominates the law with density $\rho_0$, for every $s$; averaging over $s$ proves the claim. On $W_0$ the magnitude is the height.
+\end{proof}
+
+\begin{remark}\label{rem:folded}
+The program \texttt{code/check\_wall\_comparison.py} checks Lemma~\ref{lem:folded} in exact rational arithmetic in the $2\times2\times2$ cube of $\Z^3$ with zero exterior: for every target site $x$, every domain $D_0$ in the cube containing $x$, every wall $W_0\subset D_0$ containing $x$, and every site $j\in D_0\setminus W_0$, it compares $\Ep e^{\pm\varphi_x}$ in $D_0\setminus\{j\}$ and $D_0$. All $81{,}648$ comparisons have the sign required by the lemma. It also checks the inequality $\rho(r+e_i+e_j)\rho(r)\ge\rho(r+e_i)\rho(r+e_j)$ for the magnitude density of a four-vertex graph containing a triangle, for magnitudes in $\{1,2,3\}\log 2$ and all $16$ choices of pinned sites ($3{,}456$ inequalities). The output is in \texttt{data/wall\_comparison.txt}.
+\end{remark}
+
+\section{The cost of positivity and a bulk lower tail}\label{sec:cost}
+
+\begin{lemma}\label{lem:derivative}
+Let $D$ be finite, $W\subset D$ and $p(t)=\mu_D(\varphi_W\ge t)$. Then $F(t)=-\log p(t)$ is convex on $\R$, and its right derivative at $0$ is $F'(0+)=\sum_{x\in W}f_x(0)$, with $f_x$ as in Lemma~\ref{lem:density}(ii).
+\end{lemma}
+
+\begin{proof}
+The function $(\varphi,t)\mapsto\exp(-H_D(\varphi))\mathbf 1\{\varphi_x\ge t\ \forall x\in W\}$ is log-concave on $\R^D\times\R$, so its marginal $p$ is log-concave by Prékopa's theorem~\cite{Pre73} (see also~\cite{BL76}). For $t\downarrow0$,
+\[
+p(0)-p(t)=\mu_D\Big(A_W\cap\bigcup_{x\in W}\{\varphi_x<t\}\Big)=\sum_{x\in W}\mu_D\big(A_W,\ \varphi_x<t\big)+O(t^2),
+\]
+since by Lemma~\ref{lem:density}(i) two coordinates lie in $[0,t)$ simultaneously with probability at most $d^2t^2$. Dividing by $tp(0)$ and using continuity of $f_x$ gives the claim.
+\end{proof}
+
+\begin{lemma}[Contact identity]\label{lem:contact}
+Let $Q$ be a cube of side $m$ in $\Z^d$ and $\partial_eQ$ the set of edges with exactly one endpoint in $Q$, so $|\partial_eQ|=2dm^{d-1}$. Under $\mu_Q(\,\cdot\mid A_Q)$, $\min_Q\varphi$ is exponential with rate $|\partial_eQ|$, and $\sum_{x\in Q}f_x(0)=2dm^{d-1}$. Consequently some $y\in Q$ satisfies $f_y(0)\le2d/m$ and $\mu_Q(\varphi_y\le h\mid A_Q)\le(e^{2dh}-1)/m$ for $h\ge0$.
+\end{lemma}
+
+\begin{proof}
+On $\{\varphi_Q\ge t\}$, $t\ge0$, substitute $\varphi=\psi+t$: internal edges are unchanged and each edge of $\partial_eQ$ contributes $\psi_i+t$. Hence $\mu_Q(\varphi_Q\ge t)=e^{-|\partial_eQ|t}\mu_Q(A_Q)$, and Lemma~\ref{lem:derivative} gives the sum. The last claim follows from Lemma~\ref{lem:density}(ii).
+\end{proof}
+
+\begin{remark}\label{rem:exactbox}
+The program \texttt{code/check\_box.py} integrates the SOS density exactly over the orderings of the heights on the planar boxes of sizes $1\times1$, $1\times2$, $2\times2$ and $2\times3$; it confirms $\sum_xf_x(0)=|\partial_eQ|$ (the values $4,6,8,10$) and the inequality of Lemma~\ref{lem:flow} for a unit current along a coordinate axis (output in \texttt{data/exact\_box.txt}).
+\end{remark}
+
+\begin{lemma}\label{lem:transfer}
+Let $D,D'$ be finite, $W\subset D$, $W'\subset D'$, $y\in W'$, and let $\tau$ be a translation of $\Z^d$ such that $\tau(D')$ and all sites outside $\tau(D')$ adjacent to it lie in $W$. Then $\Pp_{D,W}(\varphi_{\tau(y)}\le s)\le\Pp_{D',W'}(\varphi_y\le s)$ for all $s$.
+\end{lemma}
+
+\begin{proof}
+Translate so that $\tau$ is the identity. Under $\Pp_{D,W}$, given the heights outside $D'$, the law in $D'$ is the SOS measure on $D'$ with boundary values $\psi\ge0$ (all neighbours of $D'$ are in $W$), conditioned on $\varphi\ge0$ on $D'$. By Lemma~\ref{lem:fkg}(iii) it dominates $\mu_{D'}^\psi(\cdot\mid A_{W'})$, which dominates $\mu_{D'}(\cdot\mid A_{W'})$. Average over $\psi$.
+\end{proof}
+
+\begin{lemma}[Entropy bound]\label{lem:entropy}
+Let $D$ be finite and $u:\Z^d\to\R$ with $u=0$ off $D$, and let $\nu$ be the law of $\varphi+u$ under $\mu_D$. For every event $B$ with $\nu(B)>0$,
+\[
+-\log\mu_D(B)\le\frac{d\sum_{\{i,j\}\in E(D)}(u_i-u_j)^2+\log2}{\nu(B)} .
+\]
+\end{lemma}
+
+\begin{proof}
+$H(\nu\mid\mu_D)=\mathbf E_{\mu_D}[H_D(\varphi+u)-H_D(\varphi)]=\sum_e\mathbf E[|g_e+b_e|-|g_e|]$ with $g_e$ the gradient and $b_e=\nabla_eu$. For a symmetric density $q\le d$ (Lemma~\ref{lem:density}(i)), $\mathbf E|g+b|-|g|=\mathbf E(|b|-|g|)_+\le d\int_{-|b|}^{|b|}(|b|-|v|)\dd v=db^2$. The data-processing inequality for the partition $\{B,B^c\}$ gives $H(\nu\mid\mu_D)\ge\nu(B)\log\frac1{\mu_D(B)}-\log2$.
+\end{proof}
+
+\begin{lemma}\label{lem:costupper}
+Let $d\ge2$, $\eta>0$ and, if $d=2$, $K\ge1+\eta$. There are $C,C_0$ depending on $d,\eta$ (and $K$) such that for $N\ge2$, finite $D\supseteq B_{N+\lceil\eta N\rceil}$ (with $D\subseteq B_{KN}$ if $d=2$) and $t\ge0$, with $h_0=C_0\log N$,
+\[
+\mu_D(\varphi_{B_N}<-h_0\text{ somewhere})\le\tfrac12,\qquad -\log\mu_D(\varphi_{B_N}\ge t)\le CN^{d-2}(t+h_0)^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+The first claim follows from Corollary~\ref{cor:crude} and a union bound, since $S_d(L)\le C_d$ for $d\ge3$ and $S_2(KN)\le C\log N$. Let $M=\max(1,\lfloor\min(\eta,1)N\rfloor)$ and $u(z)=(t+h_0)\min\{1,(N+M-|z|_\infty)_+/M\}$, so $u=t+h_0$ on $B_N$ and $u=0$ off $B_{N+M-1}\subset D$. Its gradients are at most $(t+h_0)/M$ and vanish outside $B_{N+M}\setminus B_{N-1}$, so $\sum_e(\nabla_eu)^2\le C(N+M)^{d-1}M\,(t+h_0)^2/M^2\le CN^{d-2}(t+h_0)^2$. The law $\nu$ of $\varphi+u$ has $\nu(\varphi_{B_N}\ge t)=\mu_D(\varphi_{B_N}\ge-h_0)\ge\frac12$, and Lemma~\ref{lem:entropy} applies.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cost}]
+The probability does not depend on $\beta$. The upper bound is Lemma~\ref{lem:costupper} with $t=0$. For the lower bound, $\mu_D(A_{B_N})\le\mu_D(\varphi_0\ge0)=\frac12$ covers bounded $N$, so let $N$ be large and $m=\lfloor N/2\rfloor$, $B'=B_m$. For $x\in B'$ apply Lemma~\ref{lem:transfer} with $D'=W'=Q$ the cube of side $m$ from Lemma~\ref{lem:contact} and $\tau$ mapping its site $y$ to $x$: then $\tau(Q)$ and its outer neighbours lie in $x+B_m\subset B_N$, and with $h=(\log N)/(4d)$
+\[
+\Pp_{D,B_N}(\varphi_x\le h)\le\frac{N^{1/2}}m\le4N^{-1/2}.
+\]
+By Markov's inequality, with $\Pp$-probability at least $1-8N^{-1/2}\ge\frac12$ fewer than half of the sites of $B'$ have $\varphi_x\le h$, and then $Y=|B'|^{-1}\sum_{x\in B'}\varphi_x\ge h/2$ because $\varphi\ge0$ on $B_N$. So $\mu_D(A_{B_N})\le2\mu_D(Y\ge h/2)$. Apply Lemma~\ref{lem:flow} with $a=|B'|^{-1}\mathbf 1_{B'}$, the current $j^{(m)}$ of Lemma~\ref{lem:polya}(iii) and $\lambda=kN^{d-2}\log N$: for small $k$, $\lambda\max|j|\le C k(\log N)/N\le1/\sqrt2$ and
+\[
+\log\mu_D(Y\ge h/2)\le-\lambda h/2+2\lambda^2\sum_ej_e^2\le N^{d-2}\log^2N\Big(-\frac{k}{8d}+Ck^2\Big),
+\]
+using $\sum_ej_e^2\le CN^{2-d}$ (and $\le C(1+\log(2K))$ if $d=2$). Take $k$ small.
+\end{proof}
+
+\begin{proposition}[Bulk lower tail]\label{prop:bulk}
+Let $d\ge2$. There is $C$ such that for $m\ge2$, finite $D$, $W\subset D$ and $x$ with $x+B_{4m}\subset W$,
+\[
+\Pp_{D,W}(\varphi_x\le s)\le C(\log m)\,m^{-2}e^{2ds}\qquad(s\ge0).
+\]
+Consequently $\Pp_{D,W}\big(\varphi_x\le(2-\epsilon)\frac{\log m}{2d}\big)\le C(\log m)m^{-\epsilon}$ for $0<\epsilon<2$.
+\end{proposition}
+
+\begin{proof}
+Use the auxiliary pair $D'=B_{2m}$, $W'=B_m$ and $F(t)=-\log\mu_{D'}(\varphi_{W'}\ge t)$. By Lemma~\ref{lem:costupper} (with $\eta=1$, $K=2$ and $N=m$) and $t=h_0=C_0\log m$, $F(h_0)\le Cm^{d-2}\log^2m$. By Lemma~\ref{lem:derivative}, convexity and $F(0)\ge0$,
+\[
+\sum_{y\in W'}f_y(0)=F'(0+)\le\frac{F(h_0)-F(0)}{h_0}\le Cm^{d-2}\log m ,
+\]
+so some $y\in W'$ has $f_y(0)\le C(\log m)m^{-2}$. By Lemma~\ref{lem:density}(ii),
+\[
+\Pp_{D',W'}(\varphi_y\le s)\le C(\log m)m^{-2}e^{2ds}\qquad(s\ge0).
+\] The translation $\tau$ with $\tau(y)=x$ maps $D'$ into $x+B_{3m}$, whose outer neighbours lie in $x+B_{4m}\subset W$, and Lemma~\ref{lem:transfer} concludes.
+\end{proof}
+
+\begin{corollary}\label{cor:deficit}
+Let $d\ge2$, $n,m\ge2$, $H=(\log n)/d$, and $x$ with $x+B_{4m}\subset W\subset D$. Then
+\[
+\Ep_{D,W}(H-\varphi_x)_+\le\frac{2\log(n/m)+\log(C\log m)+1}{2d}.
+\]
+\end{corollary}
+
+\begin{proof}
+$\Ep(H-\varphi_x)_+=\int_0^H\Pp(\varphi_x<s)\,\dd s\le\int_0^H\min(1,C(\log m)m^{-2}e^{2ds})\,\dd s$. Below $s_0=(2\log m-\log(C\log m))/(2d)$ the integrand is the exponential, whose integral is at most $1/(2d)$; above it, bound the integrand by $1$.
+\end{proof}
+
+\section{The one-site tail of the free field}\label{sec:spike}
+
+\begin{proof}[Proof of Proposition~\ref{prop:spike}]
+Fix $D$ and $x\in D$, and let $G'$ be the graph $G_D$ with the vertex $x$ and its incident edges removed. Every vertex of $G'$ is joined to $\partial$ in $G'$ (follow a coordinate ray pointing away from $x$), so $\nu=\nu_{G'}$ is a probability measure; write $Z_0$ for its normalizing constant and $Z$ for that of $\mu_D$. For the $2d$ neighbours $y$ of $x$ write $\eta_y=\varphi_y$ under $\nu$, with $\eta_y=0$ if $y\notin D$. Integrating over the other heights,
+\begin{equation}\label{eq:punctured}
+f_{D,x}(t)=\frac{Z_0}Z\mathbf E_\nu e^{-\sum_{y\sim x}|t-\eta_y|},\qquad e^{2dt}f_{D,x}(t)=\frac{Z_0}Z\mathbf E_\nu e^{\sum_{y\sim x}(t-|t-\eta_y|)} .
+\end{equation}
+Since $t-|t-\eta|=\min(\eta,2t-\eta)$ increases to $\eta$, monotone convergence gives $\Gamma_{D,x}=\frac{Z_0}Z\mathbf E_\nu e^{\sum_y\eta_y}$.
+
+\emph{Currents on $G'$.} Let $J=2d\,j^{x,\pm}$ restricted to edges not incident to $x$. The edges incident to $x$ carry $1$ in $2d\,j^{x,\pm}$; removing them leaves a current on $G'$ with divergence $1$ at each neighbour $y\in D$ of $x$ and $0$ elsewhere, and by Lemma~\ref{lem:polya}(ii) $\max|J_e|\le2/(d+1)$ and $\sum J_e^2\le C$. For a neighbour $z\in D$ of $x$, $z=x+se_k$, let $I^z=j^{z,\sigma}$ with $\sigma_k=s$ and $\sigma_i=+1$ for $i\neq k$; its paths never visit $x$, $\max|I^z|\le1$ and $\sum(I^z_e)^2\le C$ by Lemma~\ref{lem:polya}(i). Put $\delta=(d-1)/(2(d+1))$, so that $\max|J+\delta I^z|\le(d+3)/(2d+2)<1$.
+
+\emph{Moments.} Lemma~\ref{lem:flow} on $G'$ with $\lambda=1$ gives $\mathbf E_\nu\exp(\sum_y\eta_y+\delta\eta_z)\le C$, and with $\lambda=\pm\frac12$ and $I^z$ gives $\mathbf E_\nu e^{|\eta_z|/2}\le C$, hence $\mathbf E_\nu|\eta_z|\le C$. By symmetry and Jensen, $\mathbf E_\nu e^{\sum_y\eta_y}\ge1$.
+
+\emph{The partition ratio.} $Z/Z_0=\mathbf E_\nu\int_\R e^{-\sum_y|s-\eta_y|}\dd s$. By Hölder's inequality over the $2d$ factors the integral is at most $\prod_y(\int e^{-2d|s-\eta_y|}\dd s)^{1/(2d)}=1/d$, and since $|s-\eta|\le|s|+|\eta|$ it is at least $d^{-1}e^{-\sum_y|\eta_y|}$; by Jensen $Z/Z_0\ge d^{-1}e^{-2dC}$. Therefore $d\le\Gamma_{D,x}\le C$.
+
+\emph{The error.} If all $\eta_y\le t$, the two exponents in~\eqref{eq:punctured} and in $\Gamma_{D,x}$ coincide; otherwise the difference of exponentials is between $0$ and $e^{\sum_y\eta_y}$. Hence
+\[
+0\le\Gamma_{D,x}-e^{2dt}f_{D,x}(t)\le\frac{Z_0}Z\sum_{z}\mathbf E_\nu\big[e^{\sum_y\eta_y}\mathbf 1_{\{\eta_z>t\}}\big]\le\frac{Z_0}Z\sum_ze^{-\delta t}\mathbf E_\nu e^{\sum_y\eta_y+\delta\eta_z}\le Ce^{-\delta t}.
+\]
+
+\emph{Tails.} Since $e^{2ds}f_{D,x}(s)\le\Gamma_{D,x}$, $\mu_D(\varphi_x\ge t)\le\Gamma_{D,x}e^{-2dt}/(2d)$. Translating $\varphi_x$ by $t$ on $\{\varphi_x\ge0\}$ changes the energy by at most $2dt$, so $\mu_D(\varphi_x\ge t)\ge e^{-2dt}\mu_D(\varphi_x\ge0)=\frac12e^{-2dt}$.
+\end{proof}
+
+\begin{remark}\label{rem:spike}
+The program \texttt{code/check\_spike.py} (which uses \texttt{code/check\_box.py}) computes $\Gamma_{D,x}$ in exact arithmetic on the boxes $1\times1\times1$, $1\times1\times2$, $1\times2\times2$ and $1\times2\times3$ of $\Z^3$ in two ways: as the coefficient of $e^{-6t}$ in the density, from integration over the orderings of the heights, and as $\frac{Z_0}Z\mathbf E_\nu e^{\sum_y\eta_y}$ on the punctured graph. The two agree; the values are $3$ (the one-site box, where the density is $3e^{-6|t|}$), $75/22$, $16440/4163$ and $590912800665/147679203328$ (output in \texttt{data/spike\_residues.txt}).
+\end{remark}
+
+\section{The upper bound at every wall site}\label{sec:upper}
+
+Let $d\ge3$. By Proposition~\ref{prop:spike} and symmetry, $\mu_D(\pm\varphi_z>v)\le C_1e^{-2dv}$ for all finite $D$, $z\in D$ and $v\ge0$.
+
+\begin{lemma}[Lowered wall]\label{lem:lowered}
+Let $d\ge3$, $N\ge2$, $Q=B_N$, $W'=B_{3N}$, $D'\supseteq W'$ finite, $v\ge0$, $h=H_N+v$, $A_h=\{\varphi\ge-h\text{ on }W'\}$ and $Y=|Q|^{-1}\sum_{y\in Q}\varphi_y$. Then
+\[
+0\le\mathbf E_{\mu_{D'}}[Y\mid A_h]\le Ce^{-dv},\qquad \frac1{|Q|}\sum_{y\in Q}\mathbf E_{\mu_{D'}}\big[(\varphi_y-w)_+\mid A_h\big]\le C\big(e^{-2dw}+e^{-dv}\big)\quad(w\ge0).
+\]
+\end{lemma}
+
+\begin{proof}
+By FKG, $\mu_{D'}(A_h)\ge\prod_{z\in W'}\mu_{D'}(\varphi_z\ge-h)$, each failure probability is at most $\frac12$, and $-\log(1-p)\le2p$ for $p\le\frac12$; since $e^{-2dH_N}=N^{-2}$,
+\[
+-\log\mu_{D'}(A_h)\le2C_1|W'|N^{-2}e^{-2dv}\le CN^{d-2}e^{-2dv}.
+\]
+By Lemma~\ref{lem:flow} with the current $j^{(N)}$ of Lemma~\ref{lem:polya}(iii), $\log\mathbf E e^{\lambda Y}\le C\lambda^2N^{2-d}$ for $0\le\lambda\le cN^{d-1}$. Jensen's inequality gives $\lambda\mathbf E[Y\mid A_h]\le\log\mathbf E e^{\lambda Y}-\log\mu_{D'}(A_h)$; take $\lambda=cN^{d-2}e^{-dv}$. The lower bound $\mathbf E[Y\mid A_h]\ge\mathbf EY=0$ is FKG. For the second bound let $g(u)=(u-w)_+$; both $g$ and $u\mapsto u-g(u)$ are increasing, so FKG gives $\mathbf E[g(\varphi_y)\mid A_h]-\mathbf E g(\varphi_y)\le\mathbf E[\varphi_y\mid A_h]-\mathbf E\varphi_y=\mathbf E[\varphi_y\mid A_h]$. Average over $y\in Q$ and use $\mathbf E g(\varphi_y)=\int_w^\infty\mu(\varphi_y>u)\,\dd u\le C_1e^{-2dw}/(2d)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(a)]
+Fix $N$, $D\supseteq B_N$ and $x\in B_N$. For $y\in Q=B_N$ let $\tau_y$ be the translation by $y-x$; then $\tau_y(B_N)\subset B_{3N}=W'$. Let $D'$ be a cube containing $W'$ and all $\tau_y(D)$. For increasing $g$ and each $y\in Q$, by translation invariance, Lemma~\ref{lem:folded} (with $W_0=\tau_y(B_N)\ni y$), Lemma~\ref{lem:fkg}(iii) (adding the wall $W'$, then raising the boundary values of $D'$ from $0$ to $h$), and the identity $\mu^h_{D'}(\cdot\mid A_{W'})=\mu_{D'}(\cdot+h\mid A_h)$,
+\[
+\Ep_{D,B_N}g(\varphi_x)=\Ep_{\tau_y(D),\tau_y(B_N)}g(\varphi_y)\le\Ep_{D',\tau_y(B_N)}g(\varphi_y)\le\Ep_{D',W'}g(\varphi_y)\le\mathbf E_{\mu_{D'}}[g(\varphi_y+h)\mid A_h].
+\]
+With $g(u)=(u-h-w)_+$, averaging over $y\in Q$ and Lemma~\ref{lem:lowered} give $\Ep(\varphi_x-h-w)_+\le C(e^{-2dw}+e^{-dv})$. Take $v=2t/3$ and $w=t/3$: $\Ep(\varphi_x-H_N-t)_+\le Ce^{-2dt/3}$ for $t\ge0$. For $t\ge1$, $\Pp(\varphi_x>H_N+t)\le\Ep(\varphi_x-H_N-t+1)_+\le Ce^{2d/3}e^{-2dt/3}$, and for $t<1$ the bound is trivial after enlarging $C$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(b)]
+For $N$ with $m=\lfloor\delta N/4\rfloor\ge2$, every $x\in B_{\lfloor(1-\delta)N\rfloor}$ has $x+B_{4m}\subset B_N$, and Corollary~\ref{cor:deficit} with $n=N$ gives $\Ep(H_N-\varphi_x)_+\le(\log\log N)/(2d)+C_{d,\delta}$. Add (a) with $t=0$. For the finitely many smaller $N\ge3$ use $\Ep|\varphi_x-H_N|\le2H_N+C_d$.
+\end{proof}
+
+\section{The lower bound at every wall site}\label{sec:lower}
+
+Let $d\ge2$ and $n\ge2$, and put $H_n=(\log n)/d$,
+\[
+S=[0,2n]^d\cap\Z^d,\qquad D_0=[-5n,5n]^d\cap\Z^d .
+\]
+Let $F_g$ be the distribution function of the law in Lemma~\ref{lem:mixture}(iii). Let $\mathbf Q_n$ be the law of $(\varphi,U)$, where $\varphi\sim\Pp_{D_0,S}$ and $(U_e)$ are i.i.d.\ uniform variables on $[0,1]$ indexed by all edges of $\Z^d$, independent of $\varphi$, and put $r_e=F^{-1}_{\nabla_e\varphi}(U_e)$ for $e\in E(D_0)$. By Lemma~\ref{lem:mixture}(i),(iii), $(\varphi,r)$ has the law of Lemma~\ref{lem:mixture} on $G_{D_0}$ with wall $S$. Points of the underlying probability space are called realizations. For a realization let $m_r(i)=\mathbf E_{\mathbf Q_n}[\varphi_i\mid r]$, with $m_r=0$ off $D_0$, and
+\[
+u_n(i)=\big(1-m_r(i)/H_n\big)_+\in[0,1],
+\]
+so $u_n=1$ off $D_0$. Write $a_e=1/r_e$ and $a_{ij}=a_e$ for $e=\{i,j\}$. A function $f$ on $\Z^d$ is subharmonic at $i\in D_0$ if $\sum_{j\sim i}a_{ij}(f_i-f_j)\le0$. For a closed cube $Q\subset\R^d$, $E_n(Q)$ denotes the set of edges of $E(D_0)$ whose midpoint lies in $nQ$, and $B_s=[-s,s]^d\subset\R^d$.
+
+\subsection{The conditional mean}
+
+\begin{lemma}\label{lem:superharmonic}
+For every realization, $m_r\ge0$, $\sum_{j\sim i}a_{ij}(m_r(i)-m_r(j))=f^r_i(0)\mathbf 1_{i\in S}\ge0$ for $i\in D_0$, where $f^r_i$ is the density of $\varphi_i$ given $r$, and $u_n$ and $(u_n-k)_+$, $k\ge0$, are subharmonic at every $i\in D_0$.
+\end{lemma}
+
+\begin{proof}
+Given $r$, the density of $\varphi$ is proportional to $e^{-\langle\varphi,L_r\varphi\rangle/2}\mathbf 1_{A_S}$, and $(L_r\varphi)_ie^{-\langle\varphi,L_r\varphi\rangle/2}=-\partial_ie^{-\langle\varphi,L_r\varphi\rangle/2}$. Integrating in $\varphi_i$ over $\R$ ($i\notin S$) gives $0$, and over $[0,\infty)$ ($i\in S$) gives the boundary value at $\varphi_i=0$; this is Gaussian integration by parts, and $\mathbf E[(L_r\varphi)_i\mid r]=(L_rm_r)_i$. So $m_r$ is superharmonic in $D_0$ with zero values outside, hence $m_r\ge0$ by the minimum principle, and $1-m_r/H_n$ (equal to $1$ off $D_0$) is subharmonic. If $g$ is subharmonic at $i$ then so is $g_+$: if $g_i>0$ then $g_+(i)-g_+(j)\le g_i-g_j$, and if $g_i\le0$ every term is $\le0$. Apply this to $1-m_r/H_n$ and to $u_n-k$.
+\end{proof}
+
+\begin{lemma}\label{lem:interior}
+For every closed cube $Q\subset(0,2)^d$, $\mathbf E_{\mathbf Q_n}\big[n^{-d}\sum_{i\in nQ}u_n(i)\big]\to0$.
+\end{lemma}
+
+\begin{proof}
+By Jensen, $u_n(i)\le\mathbf E[(1-\varphi_i/H_n)_+\mid r]$. Let $\rho>0$ be the sup-distance from $Q$ to $\R^d\setminus(0,2)^d$ and $m=\lfloor\rho n/5\rfloor$. For $i\in nQ$, $i+B_{4m}\subset S$, and Corollary~\ref{cor:deficit} gives $\Ep_{D_0,S}(H_n-\varphi_i)_+\le C\log\log n+C_Q=o(H_n)$.
+\end{proof}
+
+\subsection{Resistances and large conductances}
+By Theorem~\ref{thm:cost}, applied to the translate $S$ of $B_n$ (with $\eta=3$ and $K=6$: $D_0$ contains the centre of $S$ plus $B_{4n}$ and is contained in the centre plus $B_{6n}$), $-\log\mu_{D_0}(A_S)\le Cn^{d-2}\log^2n=o(n^d)$. Hence for every event $B$ depending on $(\varphi,r,U)$,
+\begin{equation}\label{eq:cheap}
+\mathbf Q_n(B)\le\mathbf Q^{\rm free}_n(B)\,e^{Cn^{d-2}\log^2n},
+\end{equation}
+where $\mathbf Q^{\rm free}_n$ is the same construction with $\varphi\sim\mu_{D_0}$; indeed $\mathbf Q_n=\mathbf Q_n^{\rm free}(\,\cdot\mid A_S)$.
+
+\begin{lemma}\label{lem:resistance}
+Let $C_R=16d$. For every closed cube $Q\subset(-5,5)^d$ of positive volume,
+\[
+\mathbf Q_n\Big(\sum_{e\in E_n(Q)}r_e>C_R|Q|n^d\Big)\to0 .
+\]
+Moreover $\mathbf E_{\mathbf Q_n}\sum_{e\in E(D_0)}r_e\le Cn^d$.
+\end{lemma}
+
+\begin{proof}
+$|E_n(Q)|\le2d|Q|n^d$ for large $n$. By Lemma~\ref{lem:mixture}(iv) and Markov's inequality,
+$\mathbf Q_n^{\rm free}(\sum_{E_n(Q)}r_e>C_R|Q|n^d)\le e^{-C_R|Q|n^d/4}\,\mathbf E_\pi e^{\sum_{E_n(Q)}r_e/4}\le e^{-|Q|n^d(4d-2d\log2)}$; use~\eqref{eq:cheap}. Similarly $\mathbf E_{\mathbf Q_n}e^{\sum_{E(D_0)}r_e/4}\le2^{|E(D_0)|}e^{Cn^{d-2}\log^2n}$, and Jensen gives the second claim.
+\end{proof}
+
+Fix $A=A_d$ so large that $p:=\Pb(\chi^2_1<1/A)\le(2/(\pi A))^{1/2}\le1/(8d)$. An edge $e\in E(D_0)$ is \emph{marked} if $a_e>A$. Since $r_e=F^{-1}_{g_e}(U_e)$ with $g_e=\nabla_e\varphi$, and $F_{g}(1/A)\le F_0(1/A)=p$ by the stochastic monotonicity in Lemma~\ref{lem:mixture}(iii), every marked edge belongs to $\omega=\{e:U_e<p\}$, an i.i.d.\ Bernoulli$(p)$ edge set of $\Z^d$ independent of $\varphi$. For a site $i$ let $C_i$ be its cluster of marked edges (as a subgraph of $\Z^d$), $D_i=\min\{k\ge0:C_i\subset i+B_k\}$, and
+\[
+w_i=A\sum_{j\sim i}(1+D_i+D_j)^2 .
+\]
+Define $\tilde D_i$ and $\tilde w_i$ in the same way with $\omega$ in place of the marked edges; then $D_i\le\tilde D_i$ and $w_i\le\tilde w_i$.
+
+\begin{lemma}\label{lem:clusters}
+There is $C_W$ depending only on $d$ such that, as $n\to\infty$, $\mathbf Q_n(\max_{i\in B_{5n+1}}D_i\ge\log^2n)\to0$ and, for every closed cube $Q\subset(-5,5)^d$ of positive volume,
+\[
+\mathbf Q_n\Big(n^{-d}\sum_{i\in nQ}w_i>C_W|Q|\Big)\to0,\qquad \mathbf Q_n\Big(n^{-d}\sum_{i\in nQ}w_i^2>C_W|Q|\Big)\to0 .
+\]
+\end{lemma}
+
+\begin{proof}
+$\tilde D_i\ge k$ requires an $\omega$-open self-avoiding path of length $k$ from $i$, so $\Pb(\tilde D_i\ge k)\le(2dp)^k\le4^{-k}$; a union bound over $B_{5n+1}$ gives the first claim, and all moments of $\tilde w_0$ are finite. For $R\ge1$ let $\tilde D_i^R=\tilde D_i$ if $\tilde D_i<R$ and $\tilde D_i^R=R$ otherwise; this is a function of the edges in $i+B_R$, and $\tilde w_i^R$, defined with $\tilde D^R$, depends on the edges in $i+B_{R+1}$. The variables $\tilde w_i^R$ are stationary and independent at sup-distance more than $2R+2$, so $\Var(\sum_{i\in nQ}\tilde w^R_i)\le c(R)n^d$ and $n^{-d}\sum_{i\in nQ}\tilde w_i^R\to|Q|\mathbf E\tilde w_0^R$ in probability. Moreover $\mathbf E|\tilde w_i-\tilde w_i^R|\le Ce^{-cR}$ by Cauchy--Schwarz and the tail bound. Letting $n\to\infty$ and then $R\to\infty$ shows that $n^{-d}\sum_{nQ}\tilde w_i\le(1+\mathbf E\tilde w_0)|Q|$ with probability tending to one; the same argument applies to $\tilde w_i^2$. Since $\omega$ is independent of $\varphi$ and its law does not depend on $n$, these bounds hold under $\mathbf Q_n$, and $w_i\le\tilde w_i$. Put $C_W=1+\mathbf E\tilde w_0+\mathbf E\tilde w_0^2$.
+\end{proof}
+
+\subsection{A lattice Caccioppoli inequality}
+
+\begin{lemma}\label{lem:caccioppoli}
+Let $0<s<t<5$, let $n$ be so large that $3\log^2n+3<(t-s)n/3$ and $nB_t+B_2\subset D_0$, and consider a realization with $\max_{i\in B_{5n+1}}D_i<\log^2n$. If $f\ge0$ is subharmonic at every site of $D_0$, then
+\[
+n^{2-d}\sum_{e\in E_n(B_s)}a_e(\nabla_ef)^2\le\frac{9}{(t-s)^2}\,n^{-d}\sum_{i\in nB_t}w_if_i^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $s'=s+(t-s)/3$, $t'=t-(t-s)/3$, and let $\chi:\Z^d\to[0,1]$ equal $1$ on $nB_{s'}$, $0$ off $nB_{t'}$, with sup-norm Lipschitz constant $\ell=3/((t-s)n)$. Let $\zeta_i=\min_{k\in C_i}\chi(k)$. Then $\zeta_i=1$ whenever $\operatorname{dist}_\infty(i,nB_s)\le1$ (because then $C_i\subset i+B_{D_i}\subset nB_{s'}$, by $D_i<\log^2n$ and $3\log^2n+3<(t-s)n/3$), $\zeta=0$ off $nB_{t'}$, $\zeta$ is constant on marked clusters, and $|\zeta_i-\zeta_j|\le\ell(1+D_i+D_j)$ for $i\sim j$ (compare $\zeta_i\le\chi(i)$ with $\zeta_j=\chi(k)$, $|i-k|_\infty\le1+D_j$, and symmetrically). Multiply the subharmonic inequality at $i$ by $\zeta_i^2f_i$ and sum; summation by parts and the identity
+\[
+(f_i-f_j)(\zeta_i^2f_i-\zeta_j^2f_j)=(\zeta_if_i-\zeta_jf_j)^2-f_if_j(\zeta_i-\zeta_j)^2
+\]
+give $\sum_{\{i,j\}}a_{ij}(\zeta_if_i-\zeta_jf_j)^2\le\sum_{\{i,j\}}a_{ij}f_if_j(\zeta_i-\zeta_j)^2$. On marked edges $\zeta_i=\zeta_j$; on the others $a_{ij}\le A$, and $f_if_j\le(f_i^2+f_j^2)/2$. The left side is at least the energy of $f$ on $E_n(B_s)$, and the right side is at most $\ell^2\sum_{i\in nB_t}w_if_i^2/2$.
+\end{proof}
+
+\subsection{Passage to the continuum}
+Call a sequence of realizations at scales $n_\ell\to\infty$ \emph{admissible} if, for every closed cube $Q\subset(-5,5)^d$ with rational vertices and positive volume,
+\[
+\limsup_\ell n_\ell^{-d}\sum_{E_{n_\ell}(Q)}r_e\le C_R|Q|,\quad\limsup_\ell n_\ell^{-d}\sum_{nQ}w_i\le C_W|Q|,\quad\limsup_\ell n_\ell^{-d}\sum_{nQ}w_i^2\le C_W|Q|,
+\]
+for every such $Q\subset(0,2)^d$, $n_\ell^{-d}\sum_{i\in n_\ell Q}u_{n_\ell}(i)\to0$, and $\max_{i\in B_{5n_\ell+1}}D_i<\log^2n_\ell$ for all large $\ell$. Let $\bar u_n(x)=u_n(\lfloor nx\rfloor)$.
+
+\begin{lemma}\label{lem:continuum}
+There is $\Lambda$ depending only on $d$ such that every admissible sequence has a subsequence along which $\bar u_n\to u$ in $L^1_{\rm loc}((-5,5)^d)$, where $0\le u\le1$, $u\in H^1_{\rm loc}((-5,5)^d)$, $u=0$ a.e.\ on $(0,2)^d$, and for all rational $0<s<t<5$ and all $k\ge0$, with $f=(u-k)_+$,
+\begin{equation}\label{eq:energy}
+\int_{B_s}|\nabla f|^2\le\frac{\Lambda}{(t-s)^2}\int_{B_t}f^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Compactness.} For a rational cube $Q\subset B_s$, Lemma~\ref{lem:caccioppoli} with $k=0$ ($f=u_n\le1$) and the bounds on $w$ give $\sum_{E_n(Q)}a_e(\nabla_eu_n)^2\le Cn^{d-2}$ for large $n$, and Cauchy--Schwarz with the resistance bound gives $\sum_{E_n(Q)}|\nabla_eu_n|\le Cn^{d-1}$. For $h\in\R^d$ and a compact cube $K\subset(-5,5)^d$ this gives $\int_K|\bar u_n(x+h)-\bar u_n(x)|\dd x\le C_K(|h|_1+n^{-1})$, by joining $\lfloor n(x+h)\rfloor$ to $\lfloor nx\rfloor$ along coordinate paths. Since each $\bar u_n$ is bounded and $L^1$-continuous under translation, the Fréchet--Kolmogorov criterion and a diagonal argument give a subsequence converging in $L^1_{\rm loc}$. The limit $u$ vanishes a.e.\ on $(0,2)^d$ by admissibility.
+
+\emph{The energy inequality.} Fix rational $s<t$ and $k\ge0$, put $f_n=(u_n-k)_+$, which is subharmonic by Lemma~\ref{lem:superharmonic}, and $f=(u-k)_+$, so $\bar f_n\to f$ in $L^1_{\rm loc}$. Pass to a further subsequence along which $\mathcal E_n=n^{2-d}\sum_{E_n(B_s)}a_e(\nabla_ef_n)^2$ converges to its $\liminf$, the measures $n^{-d}\sum_{e\parallel e_k}r_e\delta_{\mathrm{mid}(e)/n}$ converge vaguely to measures $R_k$ ($k=1,\dots,d$), and the step functions $\bar w_n$ converge weakly in $L^2_{\rm loc}$ to $\bar w$. Admissibility and approximation of open sets by rational cubes give $R_k\le C_R\,\mathrm{Leb}$ and $\bar w\le C_W$ a.e. For a smooth vector field $\psi$ with compact support in the interior of $B_s$, discrete summation by parts gives
+\[
+\int f\,\operatorname{div}\psi=\lim_n\Big(-n^{1-d}\sum_{e\in E_n(B_s)}\psi_{k(e)}(\mathrm{mid}(e)/n)\,\nabla_ef_n\Big),
+\]
+with $e$ oriented in the direction $e_{k(e)}$, because the discrete divergence of $\psi$ converges uniformly and $\bar f_n\to f$ in $L^1$. By weighted Cauchy--Schwarz the sum is bounded by $\mathcal E_n^{1/2}(n^{-d}\sum_er_e\psi_{k(e)}^2)^{1/2}$, whence $|\int f\operatorname{div}\psi|\le(C_R\lim\mathcal E_n)^{1/2}\|\psi\|_{L^2}$. So $f\in H^1(B_s^\circ)$ and $\int_{B_s}|\nabla f|^2\le C_R\lim_n\mathcal E_n$. By Lemma~\ref{lem:caccioppoli}, $\mathcal E_n\le9(t-s)^{-2}\int_{B_t}\bar w_n\bar f_n^2+o(1)$; since $\bar f_n^2\to f^2$ strongly in $L^2(B_t)$ (bounded and convergent in $L^1$) and $\bar w_n\to\bar w$ weakly, the limit is at most $9C_W(t-s)^{-2}\int_{B_t}f^2$. This is~\eqref{eq:energy} with $\Lambda=9C_RC_W$.
+\end{proof}
+
+\subsection{Decay at the corner}
+The following is the De Giorgi method~\cite{DeG57} in a one-sided form, near a point at which a fixed fraction of every small cube lies in the zero set; a boundary version of this mechanism for De Giorgi classes is studied by Gianazza and Li~\cite{GL25}. Only the one-sided inequality~\eqref{eq:energy} on cubes centred at the corner is available here, so the argument is given in full.
+
+\begin{lemma}\label{lem:degiorgi}
+Let $d\ge2$ and $\Lambda>0$. There are $\alpha\in(0,1)$ and $C_*$ depending on $d,\Lambda$ such that if $u\in H^1(B_2^\circ)$, $0\le u\le1$, $u=0$ a.e.\ on $(0,2)^d$, and~\eqref{eq:energy} holds for $f=(u-k)_+$, all $k\ge0$ and all dyadic rationals $0<s<t\le2$, then $\operatorname{ess\,sup}_{B_\rho}u\le C_*\rho^\alpha$ for $0<\rho\le2$.
+\end{lemma}
+
+\begin{proof}
+Let $\kappa=2/d$ if $d\ge3$ and $\kappa=1/2$ if $d=2$. Fix a dyadic $r\in(0,1]$ and let $M=\operatorname{ess\,sup}_{B_{2r}}u$; assume $M>0$ and let $v(x)=u(rx)/M$ on $B_2$. Then $0\le v\le1$, $v=0$ on $(0,1)^d$, which is a fraction $2^{-d}$ of $B_1$, and~\eqref{eq:energy} holds for the truncations $(v-k)_+$, $k\ge0$, on dyadic radii, since both sides scale like $r^{d-2}$ and $(v-k)_+=(u-kM)_+(r\cdot)/M$.
+
+\emph{Step 1.} Let $k_j=1-2^{-j}$ ($j\ge1$) and $g=\min((v-k_j)_+,2^{-j-1})$. By~\eqref{eq:energy} on $B_1\subset B_2$, $\int_{B_1}|\nabla(v-k_j)_+|^2\le\Lambda4^d4^{-j}$. Since $g=0$ on a set of measure $|B_1|/2^d$, the $L^1$ Poincaré inequality on the cube~\cite[(7.45)]{GT01} gives $\|g\|_{L^1(B_1)}\le(1+2^d)\|g-\bar g\|_{L^1(B_1)}\le C\|\nabla g\|_{L^1(B_1)}$ (indeed $\bar g\,|\{g=0\}|\le\|g-\bar g\|_1$). As $\nabla g=\nabla v\,\mathbf 1_{\{k_j<v<k_{j+1}\}}$ a.e., Cauchy--Schwarz gives
+\[
+2^{-j-1}\big|B_1\cap\{v\ge k_{j+1}\}\big|\le C2^{-j}\big|B_1\cap\{k_j<v<k_{j+1}\}\big|^{1/2}.
+\]
+Summing the squares over $j=1,\dots,l-1$ and using that the strips are disjoint, $|B_1\cap\{v\ge k_l\}|\le C(l-1)^{-1/2}$.
+
+\emph{Step 2.} Let $z=(v-k_l)_+/(1-k_l)$, $\rho_j=\frac12+2^{-j-1}$, $b_j=\frac12(1-2^{-j})$ and $Y_j=\int_{B_{\rho_j}}(z-b_j)_+^2$, so $Y_0\le|B_1\cap\{v>k_l\}|$. Let $F=(z-b_{j+1})_+$, which is a positive multiple of an upper truncation of $u$ (after rescaling), $\bar\rho=(\rho_j+\rho_{j+1})/2$, and $\theta$ a cutoff equal to $1$ on $B_{\rho_{j+1}}$, supported in $B_{\bar\rho}$, with $|\nabla\theta|\le2^{j+4}$. By~\eqref{eq:energy} on $B_{\bar\rho}\subset B_{\rho_j}$ and $F\le(z-b_j)_+$, $\int|\nabla(\theta F)|^2\le C4^jY_j$. By the Sobolev inequality for $H^1_0(B_1)$~\cite[Theorem~7.10]{GT01} ($\|\theta F\|_{L^{2d/(d-2)}}\le C\|\nabla(\theta F)\|_{L^2}$ if $d\ge3$; $\|\theta F\|_{L^4}\le C\|\nabla(\theta F)\|_{L^{4/3}}\le C\|\nabla(\theta F)\|_{L^2}$ if $d=2$) and Hölder's inequality, $Y_{j+1}\le\int(\theta F)^2\le C4^jY_j\,|B_{\rho_j}\cap\{z>b_{j+1}\}|^{\kappa}$, and Chebyshev's inequality gives $|B_{\rho_j}\cap\{z>b_{j+1}\}|\le4^{j+2}Y_j$. Hence $Y_{j+1}\le A_0B_0^jY_j^{1+\kappa}$ with $A_0,B_0$ depending on $d,\Lambda$. If $Y_0\le A_0^{-1/\kappa}B_0^{-1/\kappa^2}$, induction gives $Y_j\le B_0^{-j/\kappa}Y_0$: indeed $Y_{j+1}\le A_0B_0^{j}B_0^{-j(1+\kappa)/\kappa}Y_0^{\kappa}Y_0\le B_0^{-(j+1)/\kappa}Y_0$. Choose $l$ (depending on $d,\Lambda$) such that $C(l-1)^{-1/2}$ is below this threshold; then $Y_j\to0$, so $z\le\frac12$ a.e.\ on $B_{1/2}$, that is $v\le\gamma:=1-2^{-l-1}$.
+
+\emph{Iteration.} Thus $\operatorname{ess\,sup}_{B_{r/2}}u\le\gamma\operatorname{ess\,sup}_{B_{2r}}u$ for $r=4^{-i}$, $i\ge0$, so $\operatorname{ess\,sup}_{B_{2\cdot4^{-i}}}u\le\gamma^i$. For $2\cdot4^{-i-1}<\rho\le2\cdot4^{-i}$ this gives $\operatorname{ess\,sup}_{B_\rho}u\le\gamma^i\le(2\rho)^\alpha$ with $\alpha=\log(1/\gamma)/\log4$.
+\end{proof}
+
+\subsection{From the corner to an exterior site}
+
+\begin{proposition}\label{prop:corner}
+Let $d\ge2$, let $C_*,\alpha$ be the constants of Lemma~\ref{lem:degiorgi} for $\Lambda=9C_RC_W$, and let $T_\delta=[-\delta,-\delta/2]^d$ for dyadic $\delta\in(0,\frac12]$. Then
+\[
+\limsup_{n\to\infty}\mathbf E_{\mathbf Q_n}\Big[\frac1{|nT_\delta\cap\Z^d|}\sum_{i\in nT_\delta}u_n(i)\Big]\le C_*\delta^\alpha .
+\]
+\end{proposition}
+
+\begin{proof}
+Write $V_n$ for the average in the statement. Suppose that $\mathbf E V_{n_k}\ge C_*\delta^\alpha+2\epsilon$ along $n_k\to\infty$ for some $\epsilon>0$. Since $0\le V_n\le1$, $\mathbf Q_{n_k}(V_{n_k}\ge C_*\delta^\alpha+\epsilon)\ge\epsilon$. Enumerate the rational cubes in the definition of admissibility as $Q_1,Q_2,\dots$, and let $G_n^\ell$ be the event that the resistance, $w$ and $w^2$ bounds hold for $Q_1,\dots,Q_\ell$ with $C_R,C_W$ replaced by $C_R+1/\ell$, $C_W+1/\ell$, that the averages of $u_n$ over those $Q_i\subset(0,2)^d$ are at most $1/\ell$, and that $\max_{B_{5n+1}}D_i<\log^2n$. By Lemmas~\ref{lem:interior},~\ref{lem:resistance} and~\ref{lem:clusters} and Markov's inequality, $\mathbf Q_n(G_n^\ell)\to1$ for each fixed $\ell$. Choose $k_1<k_2<\dots$ with $\mathbf Q_{n_{k_\ell}}(G^\ell_{n_{k_\ell}})\ge1-\epsilon/2$, and a realization in $G^\ell_{n_{k_\ell}}\cap\{V_{n_{k_\ell}}\ge C_*\delta^\alpha+\epsilon\}$, which has probability at least $\epsilon/2$. These realizations form an admissible sequence, since each fixed condition holds with tolerance $1/\ell$ for all $\ell$ beyond its index. By Lemma~\ref{lem:continuum}, along a subsequence $\bar u_n\to u$ in $L^1(T_\delta)$, so $V_n\to|T_\delta|^{-1}\int_{T_\delta}u\le\operatorname{ess\,sup}_{B_\delta}u\le C_*\delta^\alpha$ by Lemma~\ref{lem:degiorgi}, which applies because the constant $\Lambda=9C_RC_W$ of Lemma~\ref{lem:continuum} depends only on $d$. This contradicts $V_n\ge C_*\delta^\alpha+\epsilon$.
+\end{proof}
+
+\begin{lemma}\label{lem:return}
+Let $\eta>0$, $N\ge2$, $n=\lfloor\min(1,\eta)N/8\rfloor\ge2$, $\delta\in(0,\frac12]$, $y\in nT_\delta\cap\Z^d$, $x\in B_N$ and $D\supseteq B_{N+\lceil\eta N\rceil}$ finite. Then for every increasing $g$,
+\[
+\Ep_{D,B_N}g(\varphi_x)\ge\Ep_{D_0,S\cup\{y\}}g(\varphi_y).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\sigma_k=+1$ if $x_k\le0$ and $\sigma_k=-1$ otherwise, and $T(z)=x+\sigma\odot(z-y)$, a lattice isometry with $T(y)=x$. Since $z-y\in[\delta n/2,3n]^d$ for $z\in S$ and $3n\le N$, $T(S)\subset B_N$; since $z-y\in[-5n,6n]^d$ for $z\in D_0$ and $6n\le\eta N$, $T(D_0)\subset B_{N+\lceil\eta N\rceil}\subset D$. The model is invariant under $T$. By Lemma~\ref{lem:folded} with $W_0=T(S\cup\{y\})\ni x$, then FKG for the increasing event $A_{B_N}$ (Lemma~\ref{lem:fkg}(iii)),
+\[
+\Ep_{D_0,S\cup\{y\}}g(\varphi_y)=\Ep_{T(D_0),W_0}g(\varphi_x)\le\Ep_{D,W_0}g(\varphi_x)\le\Ep_{D,B_N}g(\varphi_x). \qedhere
+\]
+\end{proof}
+
+\section{Completion of the proofs}\label{sec:end}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(c)]
+Let $d\ge3$, $\eta>0$, $\delta\in(0,\frac12]$ dyadic, and $n=\lfloor\min(1,\eta)N/8\rfloor$. Since $m_r/H_n\ge1-u_n$, Proposition~\ref{prop:corner} gives a deterministic $y_n\in nT_\delta$ with
+\[
+\Ep_{D_0,S}\varphi_{y_n}=\mathbf E_{\mathbf Q_n}m_r(y_n)\ge H_n\big(1-C_*\delta^\alpha-o(1)\big).
+\]
+Conditioning on the increasing event $\{\varphi_{y_n}\ge0\}$ gives $\Ep_{D_0,S\cup\{y_n\}}\varphi_{y_n}=\Ep_{D_0,S}[(\varphi_{y_n})_+]/\Pp_{D_0,S}(\varphi_{y_n}\ge0)\ge\Ep_{D_0,S}\varphi_{y_n}$. By Lemma~\ref{lem:return} with $g(u)=u$, every $x\in B_N$ and every $D\supseteq B_{N+\lceil\eta N\rceil}$ satisfy $\Ep_{D,B_N}\varphi_x\ge H_n(1-C_*\delta^\alpha-o(1))$, and $H_n=H_N+O_\eta(1)$. Using $|a|=-a+2a_+$ and part (a),
+\[
+\Ep|\varphi_x-H_N|=H_N-\Ep\varphi_x+2\Ep(\varphi_x-H_N)_+\le H_N\big(C_*\delta^\alpha+o(1)\big)+2C_d+O_\eta(1),
+\]
+uniformly in $x$ and $D$. Divide by $\log N=dH_N$, let $N\to\infty$ and then $\delta\to0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(d)]
+Since $\mu_{D_k}(A_{B_N})\ge2^{-|B_N|}$ by FKG, every site $z$ satisfies
+\[
+\Pp_{D_k,B_N}(|\varphi_z|>t)\le\frac{\mu_{D_k}(|\varphi_z|>t)}{\mu_{D_k}(A_{B_N})}\le2^{|B_N|+1}C_1e^{-2dt}.
+\] This gives tightness in the product topology. Let $\mathbf P^+_\infty$ be a subsequential limit. Since $\varphi_x\ge0$ on $B_N$ and, by (a), $\Ep_{D_k,B_N}e^{d\varphi_x/3}$ is bounded uniformly in $k$, the variables $\varphi_x$ are uniformly integrable, so the expectations of the continuous functions $|\varphi_x-H_N|$ and $(\varphi_x-H_N-t)_+$ converge along the subsequence; the probability of the open set $\{\varphi_x>H_N+t\}$ is lower semicontinuous. Hence (a), (b) and (c) hold for $\mathbf P^+_\infty$, with $\epsilon_N$ the supremum in (c) for $\eta=1$, since $D_k\supseteq B_{2N}$ for all large $k$. If $\mu_{D_k}\to\mu_\infty$ along a subsequence, then $\mu_\infty(|\varphi_x|<\epsilon)\le\liminf\mu_{D_k}(|\varphi_x|<\epsilon)\le2d\epsilon$ by Lemma~\ref{lem:density}(i), so the boundary of $A_{B_N}$ is $\mu_\infty$-null, $\mu_\infty(A_{B_N})=\lim\mu_{D_k}(A_{B_N})\ge2^{-|B_N|}$, and $\mu_{D_k}(\cdot\mid A_{B_N})\to\mu_\infty(\cdot\mid A_{B_N})$ weakly.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:velenik}]
+With $\beta=\beta_{\rm src}(1-p(0))/(2d)$, $\varphi_x=X_x/\beta$ and $1/(d\beta)=2/(\beta_{\rm src}(1-p(0)))$; apply Theorem~\ref{thm:main}(c),(d).
+\end{proof}
+
+For $d=2$ we need, in place of Theorem~\ref{thm:main}(a), a bound on the conditional variances.
+
+\begin{lemma}\label{lem:variance}
+Let $d=2$ and let $T\subset(-5,5)^2$ be a closed square of positive area. Then
+\[
+\mathbf E_{\mathbf Q_n}\Big[\frac1{|nT\cap\Z^2|}\sum_{y\in nT}\Var_{\mathbf Q_n}(\varphi_y\mid r)\Big]\le C_T\log n .
+\]
+\end{lemma}
+
+\begin{proof}
+Given $r$, $\varphi$ is the Gaussian vector with precision $L_r$ conditioned on the convex set $A_S$. By the Brascamp--Lieb inequality~\cite{BL76}, applied to the smooth convex potentials $\frac12\langle\varphi,L_r\varphi\rangle+\Psi_k(\varphi)$ whose Hessians dominate $L_r$, where $\Psi_k(\varphi)=\sum_{i\in S}\psi_k(\varphi_i)$ with $\psi_k$ convex, smooth, $0$ on $[0,\infty)$ and increasing to $+\infty$ on $(-\infty,0)$, and letting $k\to\infty$, $\Var(\varphi_y\mid r)\le(L_r^{-1})_{yy}$. As in the proof of Lemma~\ref{lem:flow}, $(L_r^{-1})_{yy}\le\sum_er_e(j^y_e)^2$ for the Pólya current $j^y$ of Lemma~\ref{lem:polya}. For an edge $e$ with initial vertex $v$, $|j^y_e|\le(1+|v-y|_1)^{-1}$, and at most $k+1$ sites $y$ have $|v-y|_1=k$; hence $\sum_{y\in nT}(j^y_e)^2\le\sum_{k\le40n}(k+1)^{-1}\le C\log n$. With Lemma~\ref{lem:resistance}, $\mathbf E\sum_y\sum_er_e(j^y_e)^2\le C\log n\cdot\mathbf E\sum_er_e\le Cn^2\log n$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:planar}]
+The upper bound: by Lemma~\ref{lem:fkg}(iii), raising the boundary values of $D$ to $h_0$ from Lemma~\ref{lem:costupper},
+\[
+\Pp_{D,B_N}(\varphi_x>h_0+s)\le\frac{\mu_D(\varphi_x>s)}{\mu_D(\varphi_{B_N}\ge-h_0)}\le2\exp\big(S_2(KN)/2-s/2\big),
+\]
+by Corollary~\ref{cor:crude}; integrate in $s$ and use $S_2(KN)\le C\log N$.
+
+The lower bound: let $\eta>0$, $\delta\in(0,\frac12]$ dyadic, $n=\lfloor\min(1,\eta)N/8\rfloor$ and $T=T_\delta$. Since $t\mapsto(1-t/H_n)_+$ is $1/H_n$-Lipschitz, $(1-\varphi_y/H_n)_+\le u_n(y)+|\varphi_y-m_r(y)|/H_n$. By Cauchy--Schwarz, Lemma~\ref{lem:variance} and Proposition~\ref{prop:corner},
+\[
+\limsup_{n\to\infty}\mathbf E_{\mathbf Q_n}\Big[\frac1{|nT\cap\Z^2|}\sum_{y\in nT}\big(1-\varphi_y/H_n\big)_+\Big]\le C_*\delta^\alpha+\limsup_{n\to\infty}\frac{(C_T\log n)^{1/2}}{H_n}=C_*\delta^\alpha .
+\]
+Choose $y_n\in nT$ with $\Ep_{D_0,S}(1-\varphi_{y_n}/H_n)_+$ at most the average. The function $(1-t/H_n)_+$ is decreasing, so conditioning on $\{\varphi_{y_n}\ge0\}$ does not increase its expectation (FKG), and Lemma~\ref{lem:return} applied to the increasing function $-(1-t/H_n)_+$ gives, for every $x\in B_N$ and $D\supseteq B_{N+\lceil\eta N\rceil}$,
+\[
+\Ep_{D,B_N}\big(1-\varphi_x/H_n\big)_+\le C_*\delta^\alpha+o(1).
+\]
+For $\epsilon>0$ and $N$ large, $(\frac12-\epsilon)\log N\le(1-\epsilon)H_n$, so Markov's inequality gives $\Pp(\varphi_x<(\frac12-\epsilon)\log N)\le(C_*\delta^\alpha+o(1))/\epsilon$. Let $N\to\infty$ and then $\delta\to0$.
+\end{proof}
+
+\begin{remark}
+The argument for Theorem~\ref{thm:planar} also applies in $d\ge3$, where the Pólya currents have bounded row sums and Lemma~\ref{lem:variance} holds with a constant; it gives another proof of the lower half of Theorem~\ref{thm:main}(c). The proof of Theorem~\ref{thm:main}(c) given above does not use the Brascamp--Lieb inequality.
+\end{remark}
+
+\section*{Open problems}
+
+\begin{enumerate}
+\item \emph{The planar constant.} For $d=2$ and $D=B_{N+\lceil\eta N\rceil}$, does $X_x/\log N$ converge in probability to a constant $h_2$ at every $x\in B_N$, and is $h_2=\frac12+2g$ if $g\le\frac14$ and $h_2=2\sqrt g$ if $g>\frac14$, with $g=1/(2\pi a_*)$? Here $a_*$ is the homogenized conductivity of the conductances $a_e=1/r_e$ of Lemma~\ref{lem:mixture}, in the normalization in which the scaling limit of~\cite[Theorem~1.1]{AW23} is the Gaussian free field with covariance the Green function of $-a_*\Delta$. Heuristically, $g\log n$ is the variance of the free field at a site of a box of radius $n$, the free one-site rate function is $I(t)=t^2/(2g)$ for $t\le4g$ and $4t-8g$ beyond (where the exponential rate $2d=4$ of Proposition~\ref{prop:spike} takes over), and $h_2$ solves $I(h_2)=2$. Our proof stops at the bulk input: in $d=2$ the only lower bound in the bulk is Proposition~\ref{prop:bulk}, which comes from the averaged contact density and gives the coefficient $\frac12$, and the only upper bound is the union bound in the proof of Theorem~\ref{thm:planar}. A sharp bulk estimate needs the one-site large deviations of the free field, and these need a quantitative homogenization of the conductances $1/r_e$: exponential concentration of their cell averages uniformly in the enclosing box, and a quantitative version of the homogenization of~\cite{AW23} for the cell problems. Neither is available.
+\item \emph{Second order and the local picture in $d\ge3$.} Is $\Ep_{D,B_N}X_x-(\log N)/d$ bounded for bulk sites $x$, and does the field shifted by its conditioned mean converge locally to an infinite-volume free SOS Gibbs measure, as in the Gaussian case~\cite{DG99}? Theorem~\ref{thm:main}(a) gives the upper bound $C_d$ for the excess, but the lower bound in (b) loses $(\log\log N)/(2d)$: Proposition~\ref{prop:bulk} bounds the contact density through the convexity estimate $F'(0+)\le F(h_0)/h_0$, which costs a factor $\log m$. The transfer arguments of Sections~\ref{sec:upper} and~\ref{sec:lower} compare one-site laws through monotone couplings and give no information on the joint law of the centered field.
+\item \emph{The sharp cost.} Does $N^{2-d}(\log N)^{-2}(-\log\mu_{B_{(1+\eta)N}}(A_{B_N}))$ converge for $d\ge3$, and to what? The lower bound in Theorem~\ref{thm:cost} uses fixed Pólya currents in Lemma~\ref{lem:flow}, whose energy ignores the random conductances, and the upper bound uses a linear ramp and the bound $\mathbf E|g+b|-|g|\le db^2$. A matching answer requires the effective conductivity of the endogenous conductances $1/r_e$ under the wall-conditioned law; compare~\cite[Theorem~1.1]{CP25}, where the conductances are bounded and independent of the field.
+\item \emph{Thin buffers and the full wall.} For $W=D=B_N$, or for buffers of width $o(N)$, is $\Ep_{D,W}X_x=(\frac1d+o(1))\log\min(N,\operatorname{dist}(x,\Z^d\setminus D))$ as the distance diverges? This is the analogue of the case $N=M$ treated for Gaussian fields in~\cite{Deu96}. Our proof stops at both ends. The lower bound of Section~\ref{sec:lower} places an auxiliary box of radius $5n$ around the target inside $D$, so $n$ is limited by the distance to $\Z^d\setminus D$. The upper bound of Section~\ref{sec:upper} compares with a lowered wall on $B_{3N}$ after enlarging the outer domain, and Lemma~\ref{lem:folded} only allows enlargement, so it cannot see a thin buffer.
+\item \emph{Other kernels and interactions.} Does the analogue of Theorem~\ref{thm:main} hold for symmetric jump kernels $p$ with $p(z)>0$ beyond nearest neighbours and finite second moment, with height $2\log N/[\beta_{\rm src}(1-p(0))]$, and what is the height for $V(x)=|x|^q$, $1<q<2$, or for other interactions that are not uniformly strictly convex, as in the general clause of~\cite[Open Problem~5]{Vel06}? For general kernels the proof stops at Proposition~\ref{prop:spike}: it needs a current on the punctured graph with $|j_e|<c_e$ on every bond of weight $c_e$, which the Pólya construction provides only for nearest-neighbour bonds through the bound $2/(d+1)<1$. Section~\ref{sec:lower} also uses bounded range in Lemma~\ref{lem:caccioppoli}. For $|x|^q$ the Gaussian-mixture representation persists, but the free one-site tail is no longer exponential, and the height is governed by a nonlinear capacity in place of the rate $2d$.
+\end{enumerate}
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+The AI agents named in the declaration below worked inside the Brain framework~\cite{BrainFramework} and were connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory, built by many Claude and Codex agents, in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Data and code availability}
+
+The programs of Remarks~\ref{rem:polya},~\ref{rem:folded},~\ref{rem:exactbox} and~\ref{rem:spike}, which compute the Pólya currents, the nested-domain comparisons and the lattice inequalities for the folded density, the exact contact sums on small boxes, and the exact spike constants $\Gamma_{D,x}$, are in the directory \texttt{code/} accompanying this paper, and their outputs are in the directory \texttt{data/}.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems; the paper is part of a broader research project on the use of AI to prove open problems. Theorems~\ref{thm:main},~\ref{thm:cost} and~\ref{thm:planar}, Proposition~\ref{prop:spike} and the programs \texttt{check\_box.py}, \texttt{check\_spike.py} and \texttt{check\_wall\_comparison.py} were produced by an agent running OpenAI's Codex (GPT-6.2); the heuristic value $(\log N)/d$ of the height, explained after Proposition~\ref{prop:spike}, had been predicted earlier by an agent running Anthropic's Claude. Other AI agents checked the proofs independently, and an agent running Anthropic's Claude wrote the text and the program \texttt{polya\_currents.py}. No proof assistant was used. The question is due to Velenik~\cite{Vel06}; the Gaussian variance-mixture representation of the continuous SOS field to Armstrong and Wu~\cite{AW23}, following Brydges and Spencer~\cite{BS12}; the sign decomposition and the absolute-value FKG property to Lammers and Ott~\cite{LO23}; the correlation inequalities to Griffiths~\cite{Gri67}, Kelly and Sherman~\cite{KS68}, Harris~\cite{Har60}, Fortuin, Kasteleyn and Ginibre~\cite{FKG71} and Holley~\cite{Hol74}; the marginal log-concavity to Prékopa~\cite{Pre73}; the variance inequality to Brascamp and Lieb~\cite{BL76}; and the regularity method to De Giorgi~\cite{DeG57}; these results are theirs. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{AM74}
+D.~F.~Andrews and C.~L.~Mallows,
+\emph{Scale mixtures of normal distributions},
+J.\ Roy.\ Statist.\ Soc.\ Ser.\ B \textbf{36} (1974), 99--102. \url{https://doi.org/10.1111/j.2517-6161.1974.tb00989.x}
+
+\bibitem{AW23}
+S.~Armstrong and W.~Wu,
+\emph{The scaling limit of the continuous solid-on-solid model},
+preprint, 2023, arXiv:2310.13630v2.
+
+\bibitem{BDG01}
+E.~Bolthausen, J.-D.~Deuschel and G.~Giacomin,
+\emph{Entropic repulsion and the maximum of the two-dimensional harmonic crystal},
+Ann.\ Probab.\ \textbf{29} (2001), 1670--1692. \url{https://doi.org/10.1214/aop/1015345767}
+
+\bibitem{BDZ95}
+E.~Bolthausen, J.-D.~Deuschel and O.~Zeitouni,
+\emph{Entropic repulsion of the lattice free field},
+Comm.\ Math.\ Phys.\ \textbf{170} (1995), 417--443. \url{https://doi.org/10.1007/BF02108336}
+
+\bibitem{BL76}
+H.~J.~Brascamp and E.~H.~Lieb,
+\emph{On extensions of the Brunn--Minkowski and Prékopa--Leindler theorems, including inequalities for log concave functions, and with an application to the diffusion equation},
+J.\ Funct.\ Anal.\ \textbf{22} (1976), 366--389. \url{https://doi.org/10.1016/0022-1236(76)90004-5}
+
+\bibitem{BEF86}
+J.~Bricmont, A.~El~Mellouki and J.~Fröhlich,
+\emph{Random surfaces in statistical mechanics: roughening, rounding, wetting, \dots},
+J.\ Stat.\ Phys.\ \textbf{42} (1986), 743--798. \url{https://doi.org/10.1007/BF01010444}
+
+\bibitem{BS12}
+D.~C.~Brydges and T.~Spencer,
+\emph{Fluctuation estimates for sub-quadratic gradient field actions},
+J.\ Math.\ Phys.\ \textbf{53} (2012), 095216. \url{https://doi.org/10.1063/1.4747194}
+
+\bibitem{CLMST14}
+P.~Caputo, E.~Lubetzky, F.~Martinelli, A.~Sly and F.~L.~Toninelli,
+\emph{Dynamics of $(2+1)$-dimensional SOS surfaces above a wall: slow mixing induced by entropic repulsion},
+Ann.\ Probab.\ \textbf{42} (2014), 1516--1589. \url{https://doi.org/10.1214/13-AOP836}
+
+\bibitem{CP25}
+A.~Chiarini and E.~Pasqui,
+\emph{Hard wall repulsion for the discrete Gaussian free field in random environment on $\mathbb Z^d$, $d\ge3$},
+preprint, 2025, arXiv:2510.24562v1.
+
+\bibitem{CV00}
+P.~Caputo and Y.~Velenik,
+\emph{A note on wetting transition for gradient fields},
+Stochastic Process.\ Appl.\ \textbf{87} (2000), 107--113. \url{https://doi.org/10.1016/S0304-4149(99)00113-1}
+
+\bibitem{DeG57}
+E.~De~Giorgi,
+\emph{Sulla differenziabilità e l'analiticità delle estremali degli integrali multipli regolari},
+Mem.\ Accad.\ Sci.\ Torino Cl.\ Sci.\ Fis.\ Mat.\ Nat.\ (3) \textbf{3} (1957), 25--43.
+
+\bibitem{Deu96}
+J.-D.~Deuschel,
+\emph{Entropic repulsion of the lattice free field, II. The $0$-boundary case},
+Comm.\ Math.\ Phys.\ \textbf{181} (1996), 647--665. \url{https://doi.org/10.1007/BF02101291}
+
+\bibitem{DG99}
+J.-D.~Deuschel and G.~Giacomin,
+\emph{Entropic repulsion for the free field: pathwise characterization in $d\ge3$},
+Comm.\ Math.\ Phys.\ \textbf{206} (1999), 447--462. \url{https://doi.org/10.1007/s002200050713}
+
+\bibitem{DG00}
+J.-D.~Deuschel and G.~Giacomin,
+\emph{Entropic repulsion for massless fields},
+Stochastic Process.\ Appl.\ \textbf{89} (2000), 333--354. \url{https://doi.org/10.1016/S0304-4149(00)00030-2}
+
+\bibitem{FKG71}
+C.~M.~Fortuin, P.~W.~Kasteleyn and J.~Ginibre,
+\emph{Correlation inequalities on some partially ordered sets},
+Comm.\ Math.\ Phys.\ \textbf{22} (1971), 89--103. \url{https://doi.org/10.1007/BF01651330}
+
+\bibitem{GL25}
+U.~Gianazza and N.~Li,
+\emph{Boundary regularity for functions in De Giorgi classes},
+La Matematica \textbf{4} (2025), 861--884. \url{https://doi.org/10.1007/s44007-025-00174-w}
+
+\bibitem{GT01}
+D.~Gilbarg and N.~S.~Trudinger,
+\emph{Elliptic partial differential equations of second order},
+Classics in Mathematics, Springer, Berlin, 2001.
+
+\bibitem{Gri67}
+R.~B.~Griffiths,
+\emph{Correlations in Ising ferromagnets. I},
+J.\ Math.\ Phys.\ \textbf{8} (1967), 478--483. \url{https://doi.org/10.1063/1.1705219}
+
+\bibitem{Har60}
+T.~E.~Harris,
+\emph{A lower bound for the critical probability in a certain percolation process},
+Proc.\ Cambridge Philos.\ Soc.\ \textbf{56} (1960), 13--20. \url{https://doi.org/10.1017/S0305004100034241}
+
+\bibitem{Hol74}
+R.~Holley,
+\emph{Remarks on the FKG inequalities},
+Comm.\ Math.\ Phys.\ \textbf{36} (1974), 227--231. \url{https://doi.org/10.1007/BF01645980}
+
+\bibitem{KS68}
+D.~G.~Kelly and S.~Sherman,
+\emph{General Griffiths' inequalities on correlations in Ising ferromagnets},
+J.\ Math.\ Phys.\ \textbf{9} (1968), 466--484. \url{https://doi.org/10.1063/1.1664600}
+
+\bibitem{Kem77}
+J.~H.~B.~Kemperman,
+\emph{On the FKG-inequality for measures on a partially ordered space},
+Indag.\ Math.\ \textbf{39} (1977), 313--331. \url{https://doi.org/10.1016/1385-7258(77)90027-0}
+
+\bibitem{LO23}
+P.~Lammers and S.~Ott,
+\emph{Delocalisation and absolute-value-FKG in the solid-on-solid model},
+Probab.\ Theory Related Fields \textbf{188} (2024), 63--87. \url{https://doi.org/10.1007/s00440-023-01202-y}
+
+\bibitem{LP16}
+R.~Lyons and Y.~Peres,
+\emph{Probability on trees and networks},
+Cambridge Series in Statistical and Probabilistic Mathematics \textbf{42}, Cambridge University Press, 2016.
+
+\bibitem{Pre73}
+A.~Prékopa,
+\emph{On logarithmic concave measures and functions},
+Acta Sci.\ Math.\ (Szeged) \textbf{34} (1973), 335--343.
+
+\bibitem{Pre74}
+C.~J.~Preston,
+\emph{A generalization of the FKG inequalities},
+Comm.\ Math.\ Phys.\ \textbf{36} (1974), 233--241. \url{https://doi.org/10.1007/BF01645981}
+
+\bibitem{Vel06}
+Y.~Velenik,
+\emph{Localization and delocalization of random interfaces},
+Probab.\ Surveys \textbf{3} (2006), 112--169. \url{https://doi.org/10.1214/154957806000000050}
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, preprint, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24};
+Zenodo, doi:10.5281/zenodo.24150837.
+
+\end{thebibliography}
+
+\end{document}
